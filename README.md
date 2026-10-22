@@ -1,0 +1,108 @@
+# bcwb-engine · mode d'emploi
+
+Le moteur du Blue Contrarian Water Brief. Il fait la veille, les recherches, le sourcing, la rédaction et les visuels, et te livre chaque matin une page prête à coller. La relecture, la validation et la publication sur LinkedIn et Substack restent à toi.
+
+## Ce que contient le dépôt
+
+| Fichier | Rôle | Tu le modifies ? |
+| --- | --- | --- |
+| `PROMPT.md` | La consigne éditoriale complète (V7.1) | Oui, quand tu fais évoluer la ligne |
+| `RUN.md` | Comment Claude exécute une production | Rarement |
+| `SUJETS.md` | La file des Lab Notes et Deep Water Reports | Oui, pour valider des sujets |
+| `bcwb_visuals.py` | Fabrique les images et le carrousel | Non |
+| `bcwb_pack.py` | Fabrique la page prête à coller et les contrôles | Non |
+| `templates/` | Un JSON de visuels modèle et une édition exemple (données fictives) | Non |
+| `fonts/` | La police Inter (licence libre OFL, jointe) | Non |
+| `requirements.txt`, `.gitignore` | Technique | Non |
+
+## 1. Mise en place (une seule fois, environ 15 minutes)
+
+**Étape 1, le compte.** Si tu n'as pas de compte GitHub, crée-le sur github.com.
+
+**Étape 2, le dépôt.** Sur GitHub, crée un nouveau dépôt :
+- nom : `bcwb-engine` ;
+- visibilité : **Private** (privé, obligatoire : le prompt est ton savoir-faire) ;
+- ne coche aucune option d'initialisation (pas de README, pas de licence).
+
+**Étape 3, les fichiers.**
+1. Décompresse `bcwb-engine.zip` sur ton ordinateur.
+2. Sur la page du dépôt vide, choisis de téléverser des fichiers existants (« uploading an existing file »).
+3. Ouvre le dossier décompressé, sélectionne **tout son contenu** (fichiers et sous-dossiers `fonts`, `templates`), et glisse-le dans la fenêtre. Ne glisse pas le dossier lui-même, sinon tout se retrouve un niveau trop bas.
+4. Valide avec « Commit changes ».
+
+Le fichier `.gitignore` est masqué par le Finder (sur Mac, Cmd + Maj + point pour l'afficher). S'il manque, ce n'est pas grave.
+
+**Étape 4, l'accès pour Claude.** Dans les réglages de Claude, rubrique des connecteurs, connecte GitHub et autorise l'accès au dépôt `bcwb-engine`. Si GitHub te demande de choisir entre tous les dépôts et une sélection, une sélection avec `bcwb-engine` suffit.
+
+**Étape 5, les tâches planifiées.** Donne-moi le nom complet du dépôt (`ton-pseudo/bcwb-engine`) dans la conversation. Je mets à jour ta tâche « BCWB · édition du jour » et je crée les deux autres.
+
+## 2. Les tâches planifiées
+
+| Tâche | Quand (heure de Paris) | Ce qu'elle fait |
+| --- | --- | --- |
+| BCWB · Daily | lundi au jeudi, 4 h 45 | The Daily, le post LinkedIn du jour s'il y en a un, une Substack Note |
+| BCWB · Flagship | vendredi, 4 h 15 | The Flagship, la newsletter LinkedIn du samedi, le post du vendredi, deux Notes |
+| BCWB · Études | lundi au vendredi, 3 h 40 | Les Lab Notes et Deep Water Reports validés pour le jour ; le lundi, trois propositions de sujets |
+
+Chaque exécution s'arrête au brouillon. Rien n'est publié, rien n'est envoyé à personne. Tu reçois une notification quand c'est prêt.
+
+## 3. Au quotidien
+
+1. À la notification, ouvre la session et télécharge `pack.html`. Ouvre-le dans ton navigateur (ordinateur ou téléphone).
+2. Lis d'abord **Checks**, en haut : les contrôles automatiques (longueurs, mots bannis, tirets, formules qui pourraient passer pour un conseil, images manquantes). Puis lis le **brief** et la **note de livraison** en bas de page.
+3. **Substack** : bouton Copier sur le titre, puis le sous-titre, puis la partie 1. Insère le paywall de Substack, puis colle la partie 2. Les cadres orange marquent où va chaque image : supprime la ligne `[Image : …]` et insère l'image du même nom (rubrique Visuels de la page). Complète la ligne « Holdings disclosure ». Programme l'envoi à 7 h.
+4. **LinkedIn** : chaque post se colle tel quel, en texte brut. Le premier commentaire (avec le lien) se colle juste après la publication. Pour un carrousel, télécharge le PDF depuis la page et ajoute-le comme document au post. La newsletter du samedi se colle comme un article.
+5. **Substack Notes** : une par jour, à coller telle quelle.
+
+L'archive zip contient tout : les fichiers sources, les images, le PDF du carrousel et la page.
+
+## 4. Valider un sujet de Lab Notes ou de Deep Water Report
+
+Le lundi, tu reçois `propositions_<date>.md` avec trois sujets prêts à copier.
+
+1. Sur github.com (ou l'appli GitHub sur ton téléphone), ouvre `SUJETS.md` dans ton dépôt, puis le crayon pour le modifier.
+2. Colle le bloc du sujet retenu sous « File ». Change `statut: proposé` en `statut: validé`. Ajuste la date du titre : c'est le jour de production (un mardi pour une Lab Notes publiée le mercredi).
+3. Valide avec « Commit changes ».
+
+La tâche Études produira le livrable ce jour-là, à 3 h 40.
+
+Pour imposer **ton** sujet, écris un bloc au même format avec `statut: validé`. Seule la ligne `sujet` est obligatoire. Après publication, passe le statut à `publié`.
+
+## 5. Lancer une production à la demande
+
+Dans une nouvelle conversation Claude, colle (en remplaçant le pseudo et la commande) :
+
+```text
+Attache le dépôt ton-pseudo/bcwb-engine et clone-le. Lis RUN.md puis PROMPT.md, et exécute en mode à la demande : labnotes [ton sujet]
+```
+
+Toutes les commandes de `PROMPT.md` marchent : `sujets`, `deepwater [thème]`, `quotidien [date]`, `flagship [date]`, `brief [date]`.
+
+## 6. Faire évoluer le système
+
+- **La ligne éditoriale** : modifie `PROMPT.md` sur GitHub. La prochaine exécution en tient compte, sans autre réglage.
+- **Les horaires des tâches** : demande-le-moi dans une conversation.
+- Ne renomme pas les fichiers : les tâches et les scripts les cherchent par leur nom.
+- Garde une trace : GitHub conserve l'historique de chaque modification, tu peux revenir en arrière à tout moment.
+
+## 7. Dépannage
+
+| Symptôme | Cause probable | Que faire |
+| --- | --- | --- |
+| Pas de notification le matin | La tâche n'a pas pu attacher le dépôt | Vérifie l'accès GitHub de Claude (étape 4), puis demande-moi de relancer la tâche |
+| La page arrive mais sans images | Erreur dans `bcwb_visuals.py` | La rubrique Checks et `livraison_fr.md` disent laquelle ; envoie-moi le message |
+| Alertes de longueur dans Checks | Actualité maigre ou trop riche | Lis l'explication dans `livraison_fr.md` ; ce n'est pas bloquant |
+| Alerte « could read as investment advice » | Une formule à risque | Réécris la phrase avant de publier |
+| Le collage dans Substack perd la mise en forme | Copie faite depuis un aperçu qui n'exécute pas la page | Ouvre `pack.html` dans Chrome, Safari ou Firefox, pas dans un aperçu de fichier |
+
+## 8. Tester sur ton ordinateur (facultatif)
+
+Avec Python 3.9 ou plus récent :
+
+```bash
+pip install -r requirements.txt
+cp -r templates/exemple/flagship_2026-10-23 out/
+python3 bcwb_pack.py out/flagship_2026-10-23
+```
+
+Ouvre ensuite `out/flagship_2026-10-23/pack.html`. Les chiffres de l'exemple sont fictifs et les alertes de longueur sont normales : l'exemple est volontairement court.
