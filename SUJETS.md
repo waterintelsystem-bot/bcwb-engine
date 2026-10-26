@@ -29,3 +29,11 @@ Pour un Deep Water Report, le titre commence par `### deepwater ·`.
 ## File
 
 <!-- Colle les blocs validés ici, le plus ancien en haut. -->
+
+### labnotes · 2026-10-27
+sujet: Le dessalement solaire en conteneur de WaterSmart Farms (Murdoch University, DPIRD, Water Corporation) pour les nappes saumâtres de l'intérieur de l'Australie-Occidentale
+angle: À 40 kL/jour, hors réseau et avec la saumure envoyée sur du saltbush, le petit dessalement atteint un coût comparable à l'eau du réseau ; la vraie question est qui le finance quand le Western Australia dépense des milliards sur les grandes usines côtières et un pipeline de A$543 millions.
+pourquoi maintenant: Murdoch University a publié le 15 octobre 2026 le bilan de l'unité de Wongutha CAPS (plus de 7,5 ML fournis), quelques jours après que le Premier Roger Cook a admis le 5 octobre qu'Esperance aura besoin d'une usine de dessalement : https://www.murdoch.edu.au/news/articles/small-scale-desalination-technology-could-be-the-answer-to-water-security-in-remote-australia
+sources de départ: https://www.awa.asn.au/resources/latest-news/desal-initiative-bolsters-water-security-for-was-wheatbelt · https://www.abc.net.au/news/2026-10-05/wa-premier-confirms-esperance-desalination-plant-needed/107228738 · https://www.csiro.au/-/media/LWF/Images/Water/NWGA-Desalination-rapid-assessment-facthseet.pdf
+asie-pacifique: oui
+statut: validé
