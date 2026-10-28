@@ -41,7 +41,7 @@ import subprocess
 import sys
 import zipfile
 
-VERSION = "7.1"
+VERSION = "7.2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 TARGET_WORDS = {  # Substack body, whole piece
@@ -299,12 +299,25 @@ def main():
 
     d = os.path.abspath(a.edition_dir)
     name = os.path.basename(d.rstrip("/"))
-    m = re.match(r"^(daily|flagship|labnotes|deepwater)_(\d{4}-\d{2}-\d{2})$", name)
+    m = re.match(r"^(daily|flagship|labnotes|deepwater|kit)_(\d{4}-\d{2}-\d{2})(?:_(\d{4}-\d{2}-\d{2}))?$", name)
     if not m:
-        sys.exit(f"Folder name must be <format>_<YYYY-MM-DD>, got {name}")
-    fmt, date = m.group(1), m.group(2)
+        sys.exit(f"Folder name must be <format>_<YYYY-MM-DD> (kit: kit_<start>[_<end>]), got {name}")
+    fmt, date, date_end = m.group(1), m.group(2), m.group(3)
     rep = Report()
     p = lambda f: os.path.join(d, f)  # noqa: E731
+    center = {"format": fmt, "date": date, "date_end": date_end, "pieces": [], "images": [], "carousel_pdf_file": None}
+
+    def add(group, label, kind, text="", meta="", day="", time=""):
+        piece = {"group": group, "label": label, "kind": kind, "meta": meta}
+        if kind == "rich":
+            piece["md"] = text
+        elif kind == "plain":
+            piece["text"] = text
+        if day:
+            piece["day"] = day
+        if time:
+            piece["time"] = time
+        center["pieces"].append(piece)
 
     # 1. visuals
     images, vis_dir, carousel_pdf, vis_report = {}, p("visuals"), None, {}
@@ -323,11 +336,23 @@ def main():
             rep.warn("visuals " + w["where"], w["message"])
         for e in vis_report.get("errors", []):
             rep.error("visuals " + e["where"], e["message"])
-        for png in sorted(glob.glob(os.path.join(vroot, f"{fmt}_*.png"))):
-            vid = os.path.basename(png)[len(fmt) + 1:-4]
+        alts = {}
+        try:
+            with open(p("visuals.json"), encoding="utf-8") as fh:
+                for v in json.load(fh).get("visuals", []):
+                    alt = v.get("alt", "")
+                    alts[v.get("id")] = alt.get("en", "") if isinstance(alt, dict) else alt
+        except (OSError, ValueError):
+            pass
+        vfmt = os.path.basename(vroot).rsplit("_", 1)[0]
+        for png in sorted(glob.glob(os.path.join(vroot, f"{vfmt}_*.png"))):
+            vid = os.path.basename(png)[len(vfmt) + 1:-4]
             images[vid] = data_uri(png, "image/png")
+            center["images"].append({"vid": vid, "file": os.path.relpath(png, d), "alt": alts.get(vid, "")})
         pdfs = glob.glob(os.path.join(vroot, "*_carousel_*.pdf"))
         carousel_pdf = pdfs[0] if pdfs else None
+        if carousel_pdf:
+            center["carousel_pdf_file"] = os.path.relpath(carousel_pdf, d)
 
     page = Page()
     stats = []
@@ -359,6 +384,15 @@ def main():
             rep.warn("substack.md", "Holdings disclosure line missing from the footer")
         body_html = page.plain("Title", meta.get("title", ""))
         body_html += page.plain("Subtitle (email preview)", meta.get("subtitle", ""))
+        center["title"] = meta.get("title", "")
+        add("Substack", "Titre", "plain", meta.get("title", ""))
+        add("Substack", "Sous-titre (aperçu e-mail)", "plain", meta.get("subtitle", ""))
+        if len(parts) >= 2:
+            add("Substack", "Partie 1, gratuite", "rich", parts[0].strip(), f"{word_count(parts[0])} mots")
+            add("Substack", "", "paywall")
+            add("Substack", "Partie 2, payante", "rich", parts[1].strip(), f"{word_count(parts[1])} mots")
+        else:
+            add("Substack", "Corps", "rich", body, f"{wc} mots")
         if len(parts) >= 2:
             body_html += page.rich("Part 1, free", md_to_html(parts[0], images), f"{word_count(parts[0])} words")
             body_html += ('<div class="paywall">In the Substack editor: insert the paywall here '
@@ -369,12 +403,14 @@ def main():
         page.section("substack", "Substack", "Paste the title and subtitle into their fields, then the body. "
                      "Orange boxes mark where each image goes: delete the marker line and insert the image.",
                      body_html)
-    else:
+    elif fmt != "kit":
         rep.error("substack.md", "missing")
 
     if os.path.exists(p("substack_teaser.md")):
         meta, body = front_matter(read(p("substack_teaser.md")))
         check_text(rep, "substack_teaser.md", body)
+        add("Substack, résumé gratuit", "Titre", "plain", meta.get("title", ""))
+        add("Substack, résumé gratuit", "Corps", "rich", body, f"{word_count(body)} mots")
         page.section("teaser", "Substack, free summary", "Publish as a free post linking to the paid report.",
                      page.plain("Title", meta.get("title", "")) + page.rich("Body", md_to_html(body, images),
                                                                             f"{word_count(body)} words"))
@@ -388,7 +424,19 @@ def main():
         check_range(rep, "linkedin_newsletter.md", wc, LINKEDIN_NEWSLETTER_WORDS, "words")
         li += page.plain("Newsletter title", meta.get("title", ""))
         li += page.rich("Newsletter body (The Week in Water)", md_to_html(body, images), f"{wc} words")
-    for f in sorted(glob.glob(p("linkedin_post_*.md"))):
+        add("LinkedIn", "Titre de la newsletter", "plain", meta.get("title", ""), "", "samedi", "9:00 Paris")
+        add("LinkedIn", "Newsletter The Week in Water", "rich", body, f"{wc} mots", "samedi", "9:00 Paris")
+
+    def day_key(f):
+        meta_ = front_matter(read(f))[0]
+        day = (meta_.get("day", "") + " " + os.path.basename(f)).lower()
+        for i, names in enumerate((("monday", "lundi"), ("tuesday", "mardi"), ("wednesday", "mercredi", "carousel"),
+                                   ("thursday", "jeudi"), ("friday", "vendredi"), ("saturday", "samedi"),
+                                   ("sunday", "dimanche"))):
+            if any(n in day for n in names):
+                return (i, f)
+        return (9, f)
+    for f in sorted(glob.glob(p("linkedin_post_*.md")), key=day_key):
         meta, body = front_matter(read(f))
         base = os.path.basename(f)
         check_text(rep, base, body)
@@ -400,8 +448,11 @@ def main():
         when = " · ".join(x for x in (meta.get("day", ""), meta.get("time", "")) if x)
         li += page.plain("Post" + (" (with the carousel PDF)" if is_carousel else ""), txt,
                          f"{len(txt)} characters" + (f" · publish {when}" if when else ""))
+        add("LinkedIn", "Post" + (" avec le carrousel PDF" if is_carousel else ""), "plain", txt,
+            f"{len(txt)} caractères", meta.get("day", ""), meta.get("time", ""))
         if meta.get("comment"):
             li += page.plain("First comment", md_to_plain(meta["comment"]))
+            add("LinkedIn", "Premier commentaire", "plain", md_to_plain(meta["comment"]), "à coller juste après")
     if carousel_pdf:
         li += (f'<div class="piece"><a class="dl" download="{os.path.basename(carousel_pdf)}" '
                f'href="{data_uri(carousel_pdf, "application/pdf")}">Download the carousel PDF</a>'
@@ -419,6 +470,7 @@ def main():
             check_text(rep, f"notes.md #{i}", t)
             check_range(rep, f"notes.md #{i}", len(t), NOTE_CHARS, "characters")
             body += page.plain(f"Note {i}", t, f"{len(t)} characters")
+            add("Substack Notes", f"Note {i}", "plain", t, f"{len(t)} caractères")
         page.section("notes", "Substack Notes", "One note per day, plain text.", body)
 
     # 5. Visuals gallery
@@ -436,6 +488,7 @@ def main():
         if os.path.exists(p(fname)):
             _, body = front_matter(read(p(fname)))
             page.section(anchor, title, "Pour toi seul, non publié.", page.rich(title, md_to_html(body)))
+            add("Pour toi (non publié)", title, "rich", body)
         else:
             rep.warn(fname, "missing")
 
@@ -453,7 +506,7 @@ def main():
     page.nav.insert(0, page.nav.pop())
 
     labels = {"daily": "The Daily", "flagship": "The Flagship", "labnotes": "Lab Notes",
-              "deepwater": "Deep Water Report"}
+              "deepwater": "Deep Water Report", "kit": "Kit de posts"}
     dlabel = dt.date.fromisoformat(date).strftime("%d/%m/%Y")
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -468,7 +521,12 @@ def main():
         json.dump({"version": VERSION, "format": fmt, "date": date, "stats": stats, "warnings": rep.warnings,
                    "errors": rep.errors}, fh, ensure_ascii=False, indent=2)
 
-    zpath = p(f"{fmt}_{date}_pack.zip")
+    # Data for the BCWB control centre (written by Claude to its database, see RUN.md section 4).
+    center.update({"stats": stats, "warnings": rep.warnings, "errors": rep.errors, "pack_version": VERSION})
+    with open(p("center.json"), "w", encoding="utf-8") as fh:
+        json.dump(center, fh, ensure_ascii=False, indent=2)
+
+    zpath = p(f"{name}_pack.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for root, _, files in os.walk(d):
             for f in files:

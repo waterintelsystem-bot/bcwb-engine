@@ -2,6 +2,8 @@
 
 Ce fichier est tenu par Lionel. Claude le lit, ne le modifie jamais.
 
+**Depuis la V7.2, la file des sujets vit dans le centre de contrôle BCWB, onglet Sujets** (propositions, validation en un clic, ajout de ses propres sujets). Ce fichier reste lu en secours : un bloc validé ici est produit comme un sujet validé dans le centre.
+
 ## Comment s'en servir
 
 1. Le lundi, Claude t'envoie `propositions_<date>.md` avec trois sujets. Chaque sujet est un bloc prêt à copier.

@@ -1,0 +1,106 @@
+{
+  "_note": "LAYOUT TEST ONLY. Every figure below is placeholder data, not real market data. Never publish as is.",
+  "edition": {
+    "date": "2026-11-02",
+    "format": "kit",
+    "label": "Kit de posts"
+  },
+  "visuals": [
+    {
+      "id": "00-cover",
+      "type": "cover",
+      "text": {
+        "headline": "Desalination got cheaper. Water didn't. Here's who keeps the difference.",
+        "subline": "Seven days of water and markets, from the Murray to the Mediterranean."
+      },
+      "placement": "Substack header and the Friday LinkedIn hook post.",
+      "alt": "Cover of The Flagship with the headline on desalination costs."
+    },
+    {
+      "id": "05-the-lab",
+      "type": "section",
+      "text": {
+        "kicker": "The Lab: what's working",
+        "headline": "A leak-detection contract paid by the cubic metre saved",
+        "body": "Hardware plus software, paid on results. The utility pays nothing upfront and shares the savings.",
+        "stat": "18%",
+        "stat_caption": "Placeholder cut in non-revenue water on the pilot network",
+        "source": "Source: EXAMPLE DATA, layout test"
+      },
+      "placement": "Under the THE LAB heading.",
+      "alt": "Card on a pay-per-saving leak detection contract."
+    },
+    {
+      "id": "10-deep-dive",
+      "type": "line",
+      "text": {
+        "title": "Southern Murray-Darling allocation price",
+        "subtitle": "Placeholder series for layout testing, A$ per megalitre",
+        "unit": "A$/ML",
+        "source": "Source: EXAMPLE DATA, layout test"
+      },
+      "series": [
+        {
+          "date": "2026-05-07",
+          "value": 220
+        },
+        {
+          "date": "2026-06-04",
+          "value": 180
+        },
+        {
+          "date": "2026-07-02",
+          "value": 150
+        },
+        {
+          "date": "2026-08-06",
+          "value": 130
+        },
+        {
+          "date": "2026-09-03",
+          "value": 110
+        },
+        {
+          "date": "2026-10-15",
+          "value": 100
+        }
+      ],
+      "decimals": 0,
+      "placement": "In the Deep dive, after the second paragraph.",
+      "alt": "Line chart of a falling allocation price from May to October."
+    }
+  ],
+  "carousel": {
+    "title": "Desalination got cheaper. Who keeps the difference?",
+    "slides": [
+      {
+        "ref": "00-cover"
+      },
+      {
+        "ref": "05-the-lab"
+      },
+      {
+        "ref": "10-deep-dive"
+      },
+      {
+        "type": "section",
+        "text": {
+          "kicker": "How it works",
+          "headline": "Reverse osmosis pushes seawater through a membrane at high pressure",
+          "body": "The energy bill is the pump. Better membranes and energy recovery lower it, which is why the cost per cubic metre keeps falling.",
+          "source": "Source: EXAMPLE DATA, layout test"
+        }
+      },
+      {
+        "ref": "05-the-lab"
+      },
+      {
+        "type": "end",
+        "text": {
+          "headline": "The full Flagship is on the Blue Contrarian Water Brief",
+          "subline": "Free on Substack. Deep dive and data pack for paid subscribers."
+        }
+      }
+    ]
+  }
+}

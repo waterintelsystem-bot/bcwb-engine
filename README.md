@@ -8,9 +8,10 @@ Le moteur du Blue Contrarian Water Brief. Il fait la veille, les recherches, le 
 | --- | --- | --- |
 | `PROMPT.md` | La consigne éditoriale complète (V7.1) | Oui, quand tu fais évoluer la ligne |
 | `RUN.md` | Comment Claude exécute une production | Rarement |
-| `SUJETS.md` | La file des Lab Notes et Deep Water Reports | Oui, pour valider des sujets |
+| `SUJETS.md` | Ancienne file des sujets, lue en secours (la file vit dans le centre de contrôle) | Rarement |
 | `bcwb_visuals.py` | Fabrique les images et le carrousel | Non |
-| `bcwb_pack.py` | Fabrique la page prête à coller et les contrôles | Non |
+| `bcwb_pack.py` | Fabrique la page prête à coller, les contrôles et les données du centre | Non |
+| `bcwb_center.py` | Prépare le pack pour le centre de contrôle (images, document) | Non |
 | `templates/` | Un JSON de visuels modèle et une édition exemple (données fictives) | Non |
 | `fonts/` | La police Inter (licence libre OFL, jointe) | Non |
 | `requirements.txt`, `.gitignore` | Technique | Non |
@@ -42,11 +43,25 @@ Le fichier `.gitignore` est masqué par le Finder (sur Mac, Cmd + Maj + point po
 | --- | --- | --- |
 | BCWB · Daily | lundi au jeudi, 4 h 45 | The Daily, le post LinkedIn du jour s'il y en a un, une Substack Note |
 | BCWB · Flagship | vendredi, 4 h 15 | The Flagship, la newsletter LinkedIn du samedi, le post du vendredi, deux Notes |
-| BCWB · Études | lundi au vendredi, 3 h 40 | Les Lab Notes et Deep Water Reports validés pour le jour ; le lundi, trois propositions de sujets |
+| BCWB · Études | lundi au vendredi, 3 h 40 | Les Lab Notes et Deep Water Reports validés pour le jour ; le lundi, trois propositions de sujets ; le lundi et le jeudi, un rappel s'il manque un sujet validé |
+| BCWB · Kit & demandes | dimanche, 17 h 47, et à la demande depuis le centre | Le kit de posts de la semaine ; toute commande lancée depuis l'onglet Lancer du centre |
+| BCWB · Pause des fêtes et Reprise | 23 décembre 2026 et 3 janvier 2027 | Suspendent puis réactivent les quatre tâches |
 
 Chaque exécution s'arrête au brouillon. Rien n'est publié, rien n'est envoyé à personne. Tu reçois une notification quand c'est prêt.
 
-## 3. Au quotidien
+## 3. Le centre de contrôle
+
+Tout se pilote depuis l'artefact **Centre BCWB** (lien dans `RUN.md`) :
+
+- **Cette semaine** : ce que le calendrier prévoit chaque jour, et ce qui est prêt.
+- **Packs prêts à coller** : chaque production, avec un bouton Copier par morceau, les images et le carrousel PDF à télécharger.
+- **Sujets** : les propositions du lundi, à valider avec leur date de production ; ajout de tes propres sujets.
+- **Lancer** : kit de posts pour une période, Lab Notes ou Deep Water sur un sujet, propositions, Daily ou Flagship à une date.
+- **Tâches** : état, prochaine exécution, lancement immédiat, pause et reprise.
+
+À la première ouverture, la page te demande d'autoriser l'accès à tes tâches planifiées : accepte, c'est ce qui permet les boutons Lancer et Pause.
+
+## 4. Au quotidien
 
 1. À la notification, ouvre la session et télécharge `pack.html`. Ouvre-le dans ton navigateur (ordinateur ou téléphone).
 2. Lis d'abord **Checks**, en haut : les contrôles automatiques (longueurs, mots bannis, tirets, formules qui pourraient passer pour un conseil, images manquantes). Puis lis le **brief** et la **note de livraison** en bas de page.
@@ -56,7 +71,9 @@ Chaque exécution s'arrête au brouillon. Rien n'est publié, rien n'est envoyé
 
 L'archive zip contient tout : les fichiers sources, les images, le PDF du carrousel et la page.
 
-## 4. Valider un sujet de Lab Notes ou de Deep Water Report
+## 5. Valider un sujet de Lab Notes ou de Deep Water Report
+
+Depuis la V7.2, valide dans l'onglet **Sujets** du centre : choisis la date, clique sur Valider. La méthode ci-dessous, par `SUJETS.md`, reste possible en secours.
 
 Le lundi, tu reçois `propositions_<date>.md` avec trois sujets prêts à copier.
 
@@ -68,7 +85,9 @@ La tâche Études produira le livrable ce jour-là, à 3 h 40.
 
 Pour imposer **ton** sujet, écris un bloc au même format avec `statut: validé`. Seule la ligne `sujet` est obligatoire. Après publication, passe le statut à `publié`.
 
-## 5. Lancer une production à la demande
+## 6. Lancer une production à la demande
+
+Le plus simple : l'onglet **Lancer** du centre. Depuis une conversation, la méthode ci-dessous marche toujours.
 
 Dans une nouvelle conversation Claude, colle (en remplaçant le pseudo et la commande) :
 
@@ -78,14 +97,14 @@ Attache le dépôt ton-pseudo/bcwb-engine et clone-le. Lis RUN.md puis PROMPT.md
 
 Toutes les commandes de `PROMPT.md` marchent : `sujets`, `deepwater [thème]`, `quotidien [date]`, `flagship [date]`, `brief [date]`.
 
-## 6. Faire évoluer le système
+## 7. Faire évoluer le système
 
 - **La ligne éditoriale** : modifie `PROMPT.md` sur GitHub. La prochaine exécution en tient compte, sans autre réglage.
 - **Les horaires des tâches** : demande-le-moi dans une conversation.
 - Ne renomme pas les fichiers : les tâches et les scripts les cherchent par leur nom.
 - Garde une trace : GitHub conserve l'historique de chaque modification, tu peux revenir en arrière à tout moment.
 
-## 7. Dépannage
+## 8. Dépannage
 
 | Symptôme | Cause probable | Que faire |
 | --- | --- | --- |
@@ -95,7 +114,7 @@ Toutes les commandes de `PROMPT.md` marchent : `sujets`, `deepwater [thème]`, `
 | Alerte « could read as investment advice » | Une formule à risque | Réécris la phrase avant de publier |
 | Le collage dans Substack perd la mise en forme | Copie faite depuis un aperçu qui n'exécute pas la page | Ouvre `pack.html` dans Chrome, Safari ou Firefox, pas dans un aperçu de fichier |
 
-## 8. Tester sur ton ordinateur (facultatif)
+## 9. Tester sur ton ordinateur (facultatif)
 
 Avec Python 3.9 ou plus récent :
 
