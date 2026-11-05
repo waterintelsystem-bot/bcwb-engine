@@ -41,7 +41,7 @@ import subprocess
 import sys
 import zipfile
 
-VERSION = "7.2"
+VERSION = "7.3"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 TARGET_WORDS = {  # Substack body, whole piece
@@ -307,8 +307,10 @@ def main():
     p = lambda f: os.path.join(d, f)  # noqa: E731
     center = {"format": fmt, "date": date, "date_end": date_end, "pieces": [], "images": [], "carousel_pdf_file": None}
 
-    def add(group, label, kind, text="", meta="", day="", time=""):
+    def add(group, label, kind, text="", meta="", day="", time="", image=""):
         piece = {"group": group, "label": label, "kind": kind, "meta": meta}
+        if image:
+            piece["image"] = image
         if kind == "rich":
             piece["md"] = text
         elif kind == "plain":
@@ -444,12 +446,20 @@ def main():
         if re.search(r"https?://", txt):
             rep.warn(base, "link in the post body: move it to the first comment")
         is_carousel = "carousel" in base
+        is_actu = "actu" in base
         check_range(rep, base, len(txt), CAROUSEL_POST_CHARS if is_carousel else LINKEDIN_POST_CHARS, "characters")
+        img = meta.get("image", "").strip()
+        if img and images and img not in images:
+            rep.warn(base, f"image {img} not found among the visuals")
+        if not img and not is_carousel:
+            rep.warn(base, "no image: add 'image: NN-name' in the front matter (one visual per post)")
         when = " · ".join(x for x in (meta.get("day", ""), meta.get("time", "")) if x)
-        li += page.plain("Post" + (" (with the carousel PDF)" if is_carousel else ""), txt,
-                         f"{len(txt)} characters" + (f" · publish {when}" if when else ""))
-        add("LinkedIn", "Post" + (" avec le carrousel PDF" if is_carousel else ""), "plain", txt,
-            f"{len(txt)} caractères", meta.get("day", ""), meta.get("time", ""))
+        label = "Post actu (en plus)" if is_actu else "Post" + (" avec le carrousel PDF" if is_carousel else "")
+        li += page.plain(label, txt, f"{len(txt)} characters" + (f" · publish {when}" if when else ""))
+        if img and img in images:
+            li += (f'<div class="piece"><img src="{images[img]}" alt="" style="max-width:320px;border-radius:6px"> '
+                   f'<a class="dl" download="{html.escape(img)}.png" href="{images[img]}">download this visual</a></div>')
+        add("LinkedIn", label, "plain", txt, f"{len(txt)} caractères", meta.get("day", ""), meta.get("time", ""), img)
         if meta.get("comment"):
             li += page.plain("First comment", md_to_plain(meta["comment"]))
             add("LinkedIn", "Premier commentaire", "plain", md_to_plain(meta["comment"]), "à coller juste après")

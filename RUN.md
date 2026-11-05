@@ -1,4 +1,4 @@
-# RUN.md · consignes d'exécution du BCWB (V7.2)
+# RUN.md · consignes d'exécution du BCWB (V7.3)
 
 Ce fichier dit à Claude comment exécuter une production du BCWB, qu'il soit lancé par une tâche planifiée, par le centre de contrôle ou par Lionel dans une conversation. `PROMPT.md` fait autorité sur tout le reste : la ligne éditoriale, le ton, les formats, la prudence.
 
@@ -17,18 +17,19 @@ Centre de contrôle BCWB : https://claude.ai/artifact/CELMUGqJ5ZgYYXU2kzEAVd
 
 ### Mode DAILY (tâche du lundi au jeudi)
 
-Commande : « quotidien [date du jour] ». Le lundi, la période couverte est de 72 heures. Dossier : `out/daily_<date>/`.
+Commande : « quotidien [date du jour] ». Le lundi, la période couverte est de 72 heures. Dossier : `out/daily_<date>/`. Le pack contient **tout ce qui se publie ce jour-là** (`PROMPT.md`, section 9) : l'édition, les posts LinkedIn du jour avec leur visuel, la Note du jour et le post actu. Pour savoir si le carrousel du mercredi vient d'une étude, lis la collection `sujets` du centre.
 
 ### Mode FLAGSHIP (tâche du vendredi)
 
-Commande : « flagship [date du jour] », sur les 7 derniers jours. Dossier : `out/flagship_<date>/`.
+Commande : « flagship [date du jour] », sur les 7 derniers jours. Dossier : `out/flagship_<date>/`. Le pack contient aussi le post d'accroche, la newsletter du samedi, la Note 3 et le post actu, chacun avec son visuel.
 
 ### Mode ETUDES (tâche du lundi au vendredi, 3 h 40)
 
-1. **Sujets à produire.** Lis tous les documents de la collection `sujets` du centre (ArtifactData, action « list », limite 1000). Pour chaque document dont `statut` vaut `valide` et `date` vaut aujourd'hui, produis le livrable : « labnotes » ou « deepwater » selon `type`, en tenant compte de `sujet`, `angle`, `pourquoi` et `sources`. Lis aussi `SUJETS.md` : un bloc au statut `validé` daté d'aujourd'hui, absent du centre, se produit de la même façon. Dossier : `out/labnotes_<date>/` ou `out/deepwater_<date>/`. Après la publication du pack, ajoute au document du sujet les champs `pack_id` et `produced_at` (action « update » avec son `version`), sans changer son statut : c'est Lionel qui le passe en « publié ».
-2. **Propositions, le lundi uniquement.** Commande « sujets labnotes ». Le premier lundi du mois, commande « sujets » (Lab Notes et Deep Water). Les propositions s'écrivent dans le centre (section 4) et dans `out/propositions_<date>.md`.
-3. **Rappels, le lundi et le jeudi uniquement.** Calcule la prochaine date de production de Lab Notes : un mardi sur deux à partir du 10 novembre 2026 (10 nov., 24 nov., 8 déc., puis 5 janv., 19 janv.…), en sautant la pause des fêtes du 24 décembre au 3 janvier. Si cette date tombe dans les 6 prochains jours et qu'aucun sujet `labnotes` n'est validé pour elle, envoie à Lionel avec SendUserMessage : « Rappel BCWB : aucune Lab Notes validée pour le [date]. Valide un sujet dans l'onglet Sujets du centre de contrôle. » Même règle pour le Deep Water Report : le dernier lundi du mois (le 14 décembre 2026 pour décembre), rappel s'il tombe dans les 10 prochains jours sans sujet `deepwater` validé.
-4. S'il n'y a rien à produire, rien à proposer et aucun rappel : termine en une phrase, sans rien envoyer.
+1. **Synchronisation des validations.** Lis tous les documents de la collection `sujets` du centre (ArtifactData, action « list », limite 1000) et tous les blocs de `SUJETS.md`. Un sujet est **validé s'il l'est à l'un des deux endroits**. Quand un bloc de `SUJETS.md` est `validé` et que le même sujet (même type et même date, ou même intitulé) est encore `propose` dans le centre, passe-le à `valide` dans le centre (action « update » avec son `version`, champs `statut`, `validated_at` et `validated_via: "SUJETS.md"`). Un bloc validé absent du centre y est ajouté avec `statut: "valide"`.
+2. **Sujets à produire.** Pour chaque sujet validé dont la date vaut aujourd'hui, produis le livrable : « labnotes » ou « deepwater » selon `type`, en tenant compte de `sujet`, `angle`, `pourquoi` et `sources`. Dossier : `out/labnotes_<date>/` ou `out/deepwater_<date>/`. Après la publication du pack, ajoute au document du sujet les champs `pack_id` et `produced_at` (action « update » avec son `version`), sans changer son statut : c'est Lionel qui le passe en « publié ».
+3. **Propositions, le lundi uniquement.** Commande « sujets labnotes ». Le premier lundi du mois, commande « sujets » (Lab Notes et Deep Water). Les propositions s'écrivent dans le centre (section 4) et dans `out/propositions_<date>.md`.
+4. **Rappels, le lundi et le jeudi uniquement**, après la synchronisation. Calcule la prochaine date de production de Lab Notes : un mardi sur deux à partir du 10 novembre 2026 (10 nov., 24 nov., 8 déc., puis 5 janv., 19 janv.…), en sautant la pause des fêtes du 24 décembre au 3 janvier. Si cette date tombe dans les 6 prochains jours et qu'aucun sujet `labnotes` n'est validé pour elle, envoie à Lionel avec SendUserMessage : « Rappel BCWB : aucune Lab Notes validée pour le [date]. Valide un sujet dans l'onglet Sujets du centre de contrôle. » Même règle pour le Deep Water Report : le dernier lundi du mois (le 14 décembre 2026 pour décembre), rappel s'il tombe dans les 10 prochains jours sans sujet `deepwater` validé.
+5. S'il n'y a rien à produire, rien à proposer et aucun rappel : termine en une phrase, sans rien envoyer.
 
 ### Mode KIT (tâche du dimanche, 17 h 47)
 
@@ -82,7 +83,7 @@ source: "claude"
 created_at: horodatage ISO
 ```
 
-Ne modifie jamais un sujet existant, sauf pour ajouter `pack_id` et `produced_at` après une production. Ne supprime rien dans le centre.
+Ne modifie jamais un sujet existant, sauf pour ajouter `pack_id` et `produced_at` après une production, ou pour reporter une validation faite dans `SUJETS.md` (mode ETUDES, étape 1). Ne supprime rien dans le centre.
 
 Si une étape du centre échoue (outil absent, refus, erreur), continue : envoie quand même `pack.html` et le zip, et dis précisément ce qui a échoué dans `livraison_fr.md` et dans le message final.
 
