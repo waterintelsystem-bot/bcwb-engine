@@ -41,7 +41,7 @@ import subprocess
 import sys
 import zipfile
 
-VERSION = "7.3"
+VERSION = "7.4"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 TARGET_WORDS = {  # Substack body, whole piece
@@ -299,13 +299,15 @@ def main():
 
     d = os.path.abspath(a.edition_dir)
     name = os.path.basename(d.rstrip("/"))
-    m = re.match(r"^(daily|flagship|labnotes|deepwater|kit)_(\d{4}-\d{2}-\d{2})(?:_(\d{4}-\d{2}-\d{2}))?$", name)
+    m = re.match(r"^(daily|flagship|labnotes|deepwater|kit|item)_(\d{4}-\d{2}-\d{2})(?:_(\d{4}-\d{2}-\d{2}))?(?:_([a-z-]+))?$", name)
     if not m:
-        sys.exit(f"Folder name must be <format>_<YYYY-MM-DD> (kit: kit_<start>[_<end>]), got {name}")
-    fmt, date, date_end = m.group(1), m.group(2), m.group(3)
+        sys.exit(f"Folder name must be <format>_<YYYY-MM-DD> (kit: kit_<start>_<end>, item: item_<date>_<type>), got {name}")
+    fmt, date, date_end, item_type = m.group(1), m.group(2), m.group(3), m.group(4)
     rep = Report()
     p = lambda f: os.path.join(d, f)  # noqa: E731
     center = {"format": fmt, "date": date, "date_end": date_end, "pieces": [], "images": [], "carousel_pdf_file": None}
+    if item_type:
+        center["item"] = item_type
 
     def add(group, label, kind, text="", meta="", day="", time="", image=""):
         piece = {"group": group, "label": label, "kind": kind, "meta": meta}
@@ -405,7 +407,7 @@ def main():
         page.section("substack", "Substack", "Paste the title and subtitle into their fields, then the body. "
                      "Orange boxes mark where each image goes: delete the marker line and insert the image.",
                      body_html)
-    elif fmt != "kit":
+    elif fmt not in ("kit", "item"):
         rep.error("substack.md", "missing")
 
     if os.path.exists(p("substack_teaser.md")):
@@ -516,7 +518,7 @@ def main():
     page.nav.insert(0, page.nav.pop())
 
     labels = {"daily": "The Daily", "flagship": "The Flagship", "labnotes": "Lab Notes",
-              "deepwater": "Deep Water Report", "kit": "Kit de posts"}
+              "deepwater": "Deep Water Report", "kit": "Kit de posts", "item": "Élément seul"}
     dlabel = dt.date.fromisoformat(date).strftime("%d/%m/%Y")
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
            f'<meta name="viewport" content="width=device-width,initial-scale=1">'

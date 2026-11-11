@@ -69,6 +69,7 @@ FORMAT_LABELS = {
     "deepwater": "Deep Water Report",
     "linkedin": "The Week in Water",
     "kit": "Kit de posts",
+    "item": "Element",
 }
 MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September",

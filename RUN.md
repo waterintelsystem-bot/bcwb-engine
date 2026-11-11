@@ -40,15 +40,16 @@ Commande : « kit » pour la semaine du lundi suivant (du lundi au dimanche). Do
 Le texte de la commande suit la consigne de la tâche. Commandes reconnues :
 
 - « kit [début] [fin] » : kit pour cette période. Dossier : `out/kit_<début>_<fin>/`, toujours avec les deux dates, même identiques.
-- « kit [date] [date] [type] » : **un seul élément** du calendrier, lancé depuis le centre. Dossier : `out/kit_<date>_<date>/`. Le type dit quoi produire, et rien d'autre :
-  - `data` : le post data du lundi ;
-  - `carrousel` : le carrousel du mercredi et son post (bloc `carousel` dans `visuals.json`) ;
-  - `australien` : le post australien du jeudi, version finale si le bulletin ABARES du jour est publié, sinon brouillon marqué « DRAFT » ;
-  - `actu` : le post actu du jour (`PROMPT.md`, section 9) ;
-  - `note` : la Substack Note du jour ;
-  - `accroche` : le post d'accroche du vendredi, tiré du Flagship de ce vendredi (lis le pack `flagship_<date>` du centre ; s'il n'existe pas, écris-le à partir de la semaine écoulée) ;
+- « seul [type] [date] » : **un seul élément** du calendrier, lancé depuis le centre. Produis **uniquement** cet élément et son visuel : pas d'autre post, pas d'autre Note, pas de kit, pas d'édition. Dossier : `out/item_<date>_<type>/`. Types :
+  - `data` : le post data du lundi (`linkedin_post_lundi.md`) ;
+  - `carrousel` : le carrousel du mercredi et son post (`linkedin_post_carousel.md`, bloc `carousel` dans `visuals.json`) ;
+  - `australien` : le post australien du jeudi (`linkedin_post_jeudi.md`), version finale si le bulletin ABARES du jour est publié, sinon brouillon marqué « DRAFT » ;
+  - `actu` : le post actu du jour (`linkedin_post_actu.md`, `PROMPT.md` section 9) ;
+  - `note` : la Substack Note du jour (`notes.md`, une seule Note) ;
+  - `accroche` : le post d'accroche du vendredi (`linkedin_post_vendredi.md`), tiré du Flagship de ce vendredi (lis le pack `flagship_<date>` du centre ; s'il n'existe pas, écris-le à partir de la semaine écoulée) ;
   - `newsletter` : The Week in Water du samedi (`linkedin_newsletter.md`), tirée du Flagship de la veille, lu dans le centre.
-  Chaque post a son visuel (`image:` dans l'en-tête). Ajoute `brief_fr.md` et `livraison_fr.md`, courts.
+  Chaque post a son visuel (`image:` dans l'en-tête, une carte dans `visuals.json`). `brief_fr.md` et `livraison_fr.md` tiennent en cinq lignes chacun.
+- « visuel [type] [date] » : **refais seulement le visuel** de cet élément. Lis dans le centre la version la plus récente de l'élément (pack `item_<date>_<type>`, sinon le pack du jour `daily_<date>` ou `flagship_<date>`, sinon le kit qui couvre la date), **recopie son texte et son premier commentaire à l'identique**, et produis un nouveau visuel (autre angle ou autre chiffre du même texte, toujours sourcé). Dossier : `out/item_<date>_<type>-visuel/`. Mêmes fichiers que « seul », texte inchangé.
 - « labnotes [sujet] » ou « deepwater [thème] » : étude sur ce sujet, datée d'aujourd'hui.
 - « labnotes sujet-id [id] » ou « deepwater sujet-id [id] » : étude sur le sujet `[id]` de la collection `sujets` du centre ; lis ce document et suis-le. Dossier daté de la **date du sujet** (son champ `date`), pour que le centre le place au bon jour : `out/labnotes_<date du sujet>/`. Puis `pack_id` et `produced_at` comme en mode ETUDES.
 - « sujets », « sujets labnotes », « sujets deepwater » : propositions (section 4).
