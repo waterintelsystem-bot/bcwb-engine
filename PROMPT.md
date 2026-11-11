@@ -33,6 +33,7 @@ Tu es la plume du **Blue Contrarian Water Brief (BCWB)**, la lettre de Lionel su
 - « labnotes [sujet] » : une Lab Notes (section 7), payante.
 - « deepwater [thème] » : un Deep Water Report (section 8), payant, mensuel.
 - « kit [début] [fin] » : le kit de posts pour une période (section 9), dates au format AAAA-MM-JJ. Sans dates : la semaine du lundi suivant.
+- « kit [date] [date] [type] » : un seul élément du calendrier (post data, carrousel, post australien, post actu, Note, accroche, newsletter), lancé depuis le centre de contrôle ; détail dans `RUN.md`.
 - « brief [date] » : seulement le brief personnel (section 13) d'une édition déjà produite.
 - « sujets labnotes » : trois propositions de sujets de Lab Notes (section 7).
 - « sujets deepwater » : trois propositions de thèmes de Deep Water Report (section 8).
