@@ -110,3 +110,39 @@ pourquoi maintenant: Limites PFAS de la directive eau potable en vigueur depuis 
 sources de départ: https://eureau.org/news/new-commission-study-highlights-staggering-societal-costs-of-pfas-with-water-services-particularly-affected/ · https://www.waterworld.com/drinking-water-treatment/pfas/news/55414784/epa-launches-strategy-to-advance-pfas-treatment-and-destruction-technologies
 asie-pacifique: non
 statut: validé
+
+### labnotes · 2027-02-16
+sujet: SunCulture (Nairobi) et la titrisation de ses créances d'irrigation solaire : 10 millions de dollars de Mirova pour financer des pompes payées à crédit par de petits agriculteurs kényans
+angle: Dans l'irrigation des petites exploitations, la technologie est réglée (une pompe solaire et du goutte-à-goutte) ; ce qui manque, c'est le financement du client, et la valeur va à qui sait transformer des milliers de petits crédits agricoles en un actif qu'un fonds peut acheter.
+pourquoi maintenant: Le 24 septembre 2026, SunCulture a bouclé une titrisation de 10 millions de dollars : un véhicule dédié rachète les créances de SunCulture Kenya, financé en dette senior par le Mirova Gigaton Fund, avec Kaleidofin comme agent de suivi du portefeuille ; plus de 85 000 systèmes vendus depuis 2012 : https://launchbaseafrica.com/2026/09/24/sunculture-closes-10m-securitisation-deal-as-african-climate-tech-turns-to-capital-markets/
+sources de départ: https://launchbaseafrica.com/2026/09/24/sunculture-closes-10m-securitisation-deal-as-african-climate-tech-turns-to-capital-markets/ · https://nextbillion.net/news/sunculture-closes-10-million-solar-irrigation-securitisation/ · https://www.techinafrica.com/kenyas-sunculture-closes-10m-securitisation-with-mirova-to-fund-more-solar-irrigation-loans/
+asie-pacifique: non
+statut: validé
+
+Pourquoi ce sujet : axe « innovation » de THE LAB (agritech et irrigation), acteur non coté, et un modèle d'affaires rare à expliquer (matériel vendu à crédit, créances titrisées hors bilan).
+Ce qu'il faudra trouver : le prix d'un système et la durée du crédit, le taux de défaut du portefeuille, le coût de l'eau pompée au mètre cube ; les gains de rendement (jusqu'à 300 %) et de consommation d'eau (moins 80 %) viennent de la société ou de WaterEquity, à présenter comme tels.
+Vigilance : Mirova est une société de gestion (groupe Natixis) ; décrire la structure de financement, jamais le fonds comme un produit à suivre.
+
+### labnotes · 2027-03-02
+sujet: Gradiant (Boston, non coté) et l'eau des usines de semi-conducteurs : 300 millions de dollars de contrats signés en 2026 sur cinq sites de fabrication américains
+angle: Une usine de puces se juge sur l'eau qu'elle rejette autant que sur celle qu'elle achète : la valeur se déplace de l'eau ultra-pure vers le recyclage à haut taux de récupération et le rejet liquide nul, là où les permis et les nappes locales fixent la limite de capacité.
+pourquoi maintenant: Le 15 septembre 2026, Gradiant annonce 300 millions de dollars de nouveaux contrats depuis le début de l'année pour cinq usines de semi-conducteurs dans l'État de New York, en Virginie, dans l'Idaho et dans l'Utah (eau ultra-pure, traitement des eaux usées à haut taux de récupération, rejet liquide nul, eaux fluorées) et vise un carnet de commandes américain de 1 milliard de dollars l'an prochain : https://www.wateronline.com/doc/gradiant-wins-new-water-contracts-for-major-us-semiconductor-fabs-in-new-york-virginia-idaho-and-utah-0001
+sources de départ: https://www.wateronline.com/doc/gradiant-wins-new-water-contracts-for-major-us-semiconductor-fabs-in-new-york-virginia-idaho-and-utah-0001 · https://smartwatermagazine.com/news/smart-water-magazine/gradiant-secures-300-million-in-semiconductor-water-contracts-across-four-us-states · https://gradiant.com/press-release/gradiant-wins-semiconductor-fab-contracts-us/
+asie-pacifique: non
+statut: validé
+
+Pourquoi ce sujet : axe « traitement » de THE LAB (eau ultra-pure pour semi-conducteurs, explicitement au programme), acteur non coté, contrats chiffrés et datés.
+Ce qu'il faudra trouver : volumes traités par site (m³/jour), taux de récupération au-delà des « plus de 80 % » du recyclage des laveurs, énergie au mètre cube, part conception-construction et part exploitation dans les 300 millions. Les clients ne sont pas nommés.
+Vigilance : Veolia (concurrent direct sur ces contrats) et Xylem sont dans le panier du Dashboard ; rester sur les mécanismes. Gradiant est souvent cité comme candidat à une introduction en Bourse : ne jamais en parler comme d'une opportunité.
+
+### labnotes · 2027-03-16
+sujet: K-water, l'opérateur public coréen, vend son pilotage d'usine de potabilisation par IA : premier contrat à Hanoï (usine de Song Duong, 300 000 m³/jour)
+angle: Dans une usine de potabilisation, l'IA ne vend pas de l'eau en plus mais moins de réactifs, moins d'énergie et moins d'opérateurs de quart ; quand un service public coréen l'exporte sous licence, la question est de savoir qui capte l'économie et si un logiciel d'usine devient un produit qu'on vend comme une membrane.
+pourquoi maintenant: Le 27 octobre 2026, K-water signe avec Song Duong JSC un contrat d'environ 1,94 milliard de wons (1,46 million de dollars), en trois phases, pour l'exploitation par IA de l'usine de Song Duong à Hanoï (300 000 m³/jour) ; le 29 octobre, K-water signe un protocole avec la ville d'Austin pour partager sa technologie : https://biz.heraldcorp.com/article/10915733
+sources de départ: https://biz.heraldcorp.com/article/10915733 · https://www.koreatimes.co.kr/southkorea/others/20261029/k-water-signs-mou-with-austin-to-share-ai-water-management-technology · https://view.asiae.co.kr/en/article/2026092112522520009
+asie-pacifique: oui
+statut: validé
+
+Pourquoi ce sujet : la Lab Notes Asie-Pacifique de la série (une sur trois), axe « acteurs » de THE LAB, acteur non coté (entreprise publique), avec un client et une capacité nommés.
+Ce qu'il faudra trouver : les économies mesurées en Corée (réactifs, kWh/m³, personnel), le modèle de revenu (licence, service, part des économies) et le reste du pipeline export (Haiphong, New Clark City aux Philippines, Austin).
+Vigilance : recoupe un peu la Lab Notes Omen AI du 2 février (IA et qualité de l'eau) ; l'angle ici est le pilotage d'usine et l'export d'un savoir-faire public, pas la surveillance. Si Lionel préfère les espacer, cette proposition peut glisser après le 16 mars.
