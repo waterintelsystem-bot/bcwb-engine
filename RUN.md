@@ -54,7 +54,7 @@ Le texte de la commande suit la consigne de la tâche. Commandes reconnues :
 - « labnotes sujet-id [id] » ou « deepwater sujet-id [id] » : étude sur le sujet `[id]` de la collection `sujets` du centre ; lis ce document et suis-le. Dossier daté de la **date du sujet** (son champ `date`), pour que le centre le place au bon jour : `out/labnotes_<date du sujet>/`. Puis `pack_id` et `produced_at` comme en mode ETUDES.
 - « sujets », « sujets labnotes », « sujets deepwater » : propositions (section 4).
 - « quotidien [date] », « flagship [date] » : l'édition de cette date.
-- « cours [date] » : le cours seul d'une édition déjà produite (lis son pack dans le centre). Dossier : `out/cours_<date>_edition/`.
+- « cours [date] » : le cours seul de l'édition de cette date, déjà produite (lis son pack `daily_<date>` ou `flagship_<date>` dans le centre, puis les sources qu'il cite). Même structure qu'un cours Daily ou Flagship, avec le fondamental de la piste du jour de cette date (section 5). Dossier : `out/cours_<date>_edition/`.
 - « cours sujet [id] : [question] » : un cours à la demande sur cette question ou cette notion, lancé depuis l'onglet Formation du centre. Dossier : `out/cours_<date du jour>_<id>/`, avec l'`[id]` donné par la commande.
 - « cours fondamental [ID] » : le fondamental `[ID]` de `PROGRAMME.md` en cours complet, même s'il a déjà été fait. Dossier : `out/cours_<date du jour>_fondamental-<id en minuscules>/`.
 
