@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BCWB control centre helper, V7.2.
+BCWB control centre helper, V7.5.
 
 Prepares the database document that the control centre artifact shows ("Packs" tab), from the
 center.json written by bcwb_pack.py.
@@ -73,6 +73,12 @@ def cmd_finalize(folder, uploads_path):
         for p in doc["pieces"]:
             if p.get("group", "").startswith("Pour toi") and p.get("md"):
                 p["md"] = p["md"][:4000] + "\n\n(Texte complet dans pack.html.)"
+        raw = json.dumps(doc, ensure_ascii=False)
+    if len(raw.encode("utf-8")) > MAX_BYTES and doc.get("cours", {}).get("md"):
+        # then shorten the course text (the quiz and the concepts stay whole)
+        over = len(raw.encode("utf-8")) - MAX_BYTES + 2000
+        md = doc["cours"]["md"]
+        doc["cours"]["md"] = md[:max(4000, len(md) - over)] + "\n\n(Suite du cours dans pack.html.)"
         raw = json.dumps(doc, ensure_ascii=False)
     if len(raw.encode("utf-8")) > MAX_BYTES:
         sys.exit(f"ERROR: document is {len(raw.encode('utf-8'))} bytes, over the {MAX_BYTES} limit")

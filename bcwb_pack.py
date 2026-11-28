@@ -10,7 +10,7 @@ has a "Copy" button and pastes straight into Substack or LinkedIn:
                 carousel PDF to download
   Substack Notes (plain text)
   Visuals       every image, downloadable
-  Brief and delivery note (French, for Lionel only)
+  Course and delivery note (French, for Lionel only)
 
 It also renders the visuals (bcwb_visuals.py), checks the house rules and lengths, and zips everything.
 
@@ -23,7 +23,7 @@ Edition folder (written by Claude, see PROMPT.md section 16):
     linkedin_newsletter.md     optional, front matter: title
     linkedin_post_<name>.md    one file per post; front matter: day, time, comment (first comment)
     notes.md                   Substack Notes, separated by a line containing only +++
-    brief_fr.md, livraison_fr.md
+    cours_fr.md (Lionel's course, PROMPT.md section 13), livraison_fr.md
     visuals.json               spec for bcwb_visuals.py
 
 Exit codes: 0 OK, 1 errors, 2 warnings with --strict.
@@ -41,7 +41,7 @@ import subprocess
 import sys
 import zipfile
 
-VERSION = "7.4"
+VERSION = "7.5"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 TARGET_WORDS = {  # Substack body, whole piece
@@ -106,9 +106,21 @@ def inline(md):
     return out
 
 
+def _table(rows):
+    cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
+    cells = [r for r in cells if not all(re.fullmatch(r":?-{2,}:?", c or "-") for c in r)]
+    if not cells:
+        return ""
+    head, body = cells[0], cells[1:]
+    h = "".join(f"<th>{inline(c)}</th>" for c in head)
+    b = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
+    return f'<table class="tbl"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
+
+
 def md_to_html(md, images=None):
     """House markdown subset: headings, one-level lists, bold, italic, links, one block per line.
-    [Image : id] lines become a visible marker (with a thumbnail when the image exists)."""
+    [Image : id] lines become a visible marker (with a thumbnail when the image exists).
+    Course extras (cours_fr.md): tables, "> " callouts, ```corrige blocks (hidden answer)."""
     images = images or {}
     blocks, lst, lst_tag = [], [], None
 
@@ -118,8 +130,33 @@ def md_to_html(md, images=None):
             blocks.append(f"<{lst_tag}>" + "".join(f"<li>{x}</li>" for x in lst) + f"</{lst_tag}>")
         lst, lst_tag = [], None
 
-    for raw in md.split("\n"):
-        line = raw.strip()
+    lines = md.split("\n")
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        i += 1
+        if line.startswith("```"):
+            flush()
+            kind = line[3:].strip().lower()
+            inner = []
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                inner.append(lines[i])
+                i += 1
+            i += 1
+            if kind == "corrige":
+                blocks.append('<details class="corrige"><summary>Voir le corrigé</summary>'
+                              + md_to_html("\n".join(inner), images) + "</details>")
+            elif kind != "quiz":
+                blocks.append("<pre>" + html.escape("\n".join(inner)) + "</pre>")
+            continue
+        if line.startswith("|"):
+            flush()
+            rows = [line]
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(lines[i].strip())
+                i += 1
+            blocks.append(_table(rows))
+            continue
         if not line:
             flush()
             continue
@@ -133,6 +170,9 @@ def md_to_html(md, images=None):
             lst.append(inline((m_ul or m_ol).group(1)))
             continue
         flush()
+        if line.startswith(">"):
+            blocks.append(f'<blockquote>{inline(line.lstrip("> ").strip())}</blockquote>')
+            continue
         m_img = IMG_RE.match(line)
         if m_img:
             vid = m_img.group(1).strip()
@@ -154,6 +194,94 @@ def md_to_html(md, images=None):
         blocks.append(f"<p>{inline(line)}</p>")
     flush()
     return "\n".join(blocks)
+
+
+# ---------------------------------------------------------------- course (cours_fr.md)
+COURSE_WORDS = {"daily": (4500, 6500), "flagship": (4500, 6500), "labnotes": (4500, 6500),
+                "deepwater": (4500, 6500), "item": (400, 1200), "cours": (3000, 5500), "kit": (600, 6000)}
+QUIZ_MIN = {"daily": 5, "flagship": 8, "labnotes": 5, "deepwater": 5, "item": 3, "cours": 5, "kit": 2}
+FUND_RE = re.compile(r"^[RFLME]\d{2}$")
+
+
+def parse_quiz(block):
+    """```quiz block -> list of {q, choices, answer, why}; problems -> list of messages."""
+    out, problems = [], []
+    for chunk in re.split(r"\n\s*\n", block.strip()):
+        q, choices, answer, why = "", [], None, ""
+        for raw in chunk.split("\n"):
+            ln = raw.strip()
+            if ln.startswith("Q:"):
+                q = ln[2:].strip()
+            elif ln.startswith("E:"):
+                why = ln[2:].strip()
+            elif ln.startswith("+ ") or ln == "+":
+                answer = len(choices)
+                choices.append(ln[1:].strip())
+            elif ln.startswith("- "):
+                choices.append(ln[1:].strip())
+            elif ln and why:
+                why += " " + ln
+            elif ln and q and not choices:
+                q += " " + ln
+        if not q and not choices:
+            continue
+        n = len(out) + 1
+        if not q:
+            problems.append(f"quiz question {n}: no 'Q:' line")
+        if len(choices) < 2:
+            problems.append(f"quiz question {n}: fewer than two choices")
+        if answer is None:
+            problems.append(f"quiz question {n}: no right answer marked with '+'")
+        if sum(1 for raw in chunk.split("\n") if raw.strip().startswith("+")) > 1:
+            problems.append(f"quiz question {n}: more than one '+' answer")
+        if not why:
+            problems.append(f"quiz question {n}: no 'E:' explanation")
+        out.append({"q": q, "choices": choices, "answer": answer if answer is not None else 0, "why": why})
+    return out, problems
+
+
+def parse_course(text):
+    """cours_fr.md -> (meta dict, body markdown without quiz blocks, quiz list, problems)."""
+    meta, body = front_matter(text)
+    quiz, problems = [], []
+    for m in re.finditer(r"(?ms)^```quiz\s*\n(.*?)^```\s*$", body):
+        qs, pr = parse_quiz(m.group(1))
+        quiz += qs
+        problems += pr
+    body = re.sub(r"(?ms)^```quiz\s*\n.*?^```\s*$", "", body).strip()
+    body = re.sub(r"(?m)^#{1,3}\s*Quiz\s*$\n?(?=\s*(?:#|\Z))", "", body).strip()
+    concepts = []
+    for part in re.split(r"\s*;\s*", meta.get("concepts", "")):
+        if not part.strip():
+            continue
+        cid, _, label = part.partition(":")
+        cid = re.sub(r"[^a-z0-9-]+", "-", cid.strip().lower()).strip("-")
+        if cid:
+            concepts.append({"id": cid, "label": (label.strip() or cid)})
+    fund = meta.get("fondamental", "").strip().upper()
+    if fund and not FUND_RE.match(fund):
+        problems.append(f"fondamental '{fund}' is not an ID like R05")
+        fund = ""
+    try:
+        duree = int(re.sub(r"[^0-9]", "", meta.get("duree", "")) or 0)
+    except ValueError:
+        duree = 0
+    info = {"titre": meta.get("titre", "").strip(), "duree": duree, "fondamental": fund, "concepts": concepts}
+    return info, body, quiz, problems
+
+
+def programme_titles():
+    """Fundamental ID -> title, read from PROGRAMME.md next to this script."""
+    out = {}
+    try:
+        with open(os.path.join(HERE, "PROGRAMME.md"), encoding="utf-8") as fh:
+            for ln in fh:
+                m = re.match(r"^- ([RFLME]\d{2}) · (.+)$", ln.strip())
+                if m:
+                    out[m.group(1)] = m.group(2).strip()
+    except OSError:
+        pass
+    return out
 
 
 def md_to_plain(md):
@@ -233,6 +361,14 @@ margin:10px 0;font-size:13px}.marker img{width:96px;border-radius:4px}
 .gallery a,.dl{color:var(--blue);font-size:13px}
 .checks li{font-size:14px}.ok{color:var(--ok)}.w{color:var(--warn)}.e{color:var(--bad)}
 .paywall{background:#0b2545;color:#fff;text-align:center;border-radius:8px;padding:10px;font-size:14px;margin:12px 0}
+.course h2{font-size:19px;margin:22px 0 6px}.course h3{font-size:16px;margin:16px 0 4px}.course a{color:var(--blue)}
+.course blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--ochre);background:rgba(200,134,47,.08);
+border-radius:0 8px 8px 0}
+.tbl{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;display:block;overflow-x:auto}
+.tbl th,.tbl td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+details.corrige,.quiz details{border:1px solid var(--rule);border-radius:8px;padding:8px 12px;margin:10px 0}
+details summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
+.quiz li.ok{color:var(--ok);font-weight:600}
 @media (max-width:600px){main{padding:10px}section{padding:12px}}
 """
 
@@ -299,9 +435,10 @@ def main():
 
     d = os.path.abspath(a.edition_dir)
     name = os.path.basename(d.rstrip("/"))
-    m = re.match(r"^(daily|flagship|labnotes|deepwater|kit|item)_(\d{4}-\d{2}-\d{2})(?:_(\d{4}-\d{2}-\d{2}))?(?:_([a-z-]+))?$", name)
+    m = re.match(r"^(daily|flagship|labnotes|deepwater|kit|item|cours)_(\d{4}-\d{2}-\d{2})(?:_(\d{4}-\d{2}-\d{2}))?(?:_([a-z-]+))?$", name)
     if not m:
-        sys.exit(f"Folder name must be <format>_<YYYY-MM-DD> (kit: kit_<start>_<end>, item: item_<date>_<type>), got {name}")
+        sys.exit(f"Folder name must be <format>_<YYYY-MM-DD> (kit: kit_<start>_<end>, item: item_<date>_<type>, "
+                 f"cours: cours_<date>_<id>), got {name}")
     fmt, date, date_end, item_type = m.group(1), m.group(2), m.group(3), m.group(4)
     rep = Report()
     p = lambda f: os.path.join(d, f)  # noqa: E731
@@ -330,7 +467,7 @@ def main():
                             vis_dir], capture_output=True, text=True)
         if r.returncode not in (0, 2):
             rep.error("visuals", "bcwb_visuals.py failed: " + (r.stderr.strip().splitlines() or ["?"])[-1])
-    elif not os.path.exists(p("visuals.json")):
+    elif not os.path.exists(p("visuals.json")) and fmt != "cours":
         rep.warn("visuals", "no visuals.json in the edition folder")
     vroot = next(iter(glob.glob(os.path.join(vis_dir, f"*_{date}"))), None)
     if vroot:
@@ -407,7 +544,7 @@ def main():
         page.section("substack", "Substack", "Paste the title and subtitle into their fields, then the body. "
                      "Orange boxes mark where each image goes: delete the marker line and insert the image.",
                      body_html)
-    elif fmt not in ("kit", "item"):
+    elif fmt not in ("kit", "item", "cours"):
         rep.error("substack.md", "missing")
 
     if os.path.exists(p("substack_teaser.md")):
@@ -494,15 +631,60 @@ def main():
         g += "</div>"
         page.section("visuals", "Visuals", "Tap download, or long-press an image on a phone.", g)
 
-    # 6. Brief and delivery note (French)
-    for fname, anchor, title in (("brief_fr.md", "brief", "Brief personnel"),
-                                 ("livraison_fr.md", "livraison", "Note de livraison")):
-        if os.path.exists(p(fname)):
-            _, body = front_matter(read(p(fname)))
-            page.section(anchor, title, "Pour toi seul, non publié.", page.rich(title, md_to_html(body)))
-            add("Pour toi (non publié)", title, "rich", body)
-        else:
-            rep.warn(fname, "missing")
+    # 6. Course, brief (old packs) and delivery note (French)
+    if os.path.exists(p("cours_fr.md")):
+        info, cbody, quiz, problems = parse_course(read(p("cours_fr.md")))
+        for pr in problems:
+            rep.warn("cours_fr.md", pr)
+        if not info["titre"]:
+            rep.warn("cours_fr.md", "missing 'titre' in front matter")
+        if not info["concepts"]:
+            rep.warn("cours_fr.md", "no 'concepts' in front matter: the concept index will miss this course")
+        titles = programme_titles()
+        if info["fondamental"] and titles and info["fondamental"] not in titles:
+            rep.warn("cours_fr.md", f"fondamental {info['fondamental']} is not in PROGRAMME.md")
+        if fmt in ("daily", "flagship") and not info["fondamental"]:
+            rep.warn("cours_fr.md", "no fondamental: a daily or flagship course teaches one (PROGRAMME.md)")
+        cwc = word_count(cbody)
+        if fmt in COURSE_WORDS:
+            check_range(rep, "cours_fr.md", cwc, COURSE_WORDS[fmt], "words")
+        if len(quiz) < QUIZ_MIN.get(fmt, 2):
+            rep.warn("cours_fr.md", f"{len(quiz)} quiz questions, expected at least {QUIZ_MIN.get(fmt, 2)}")
+        minutes = info["duree"] or max(1, round(cwc / 220))
+        stats.append(f"Cours : {cwc} mots, environ {minutes} min, {len(quiz)} questions de quiz")
+        info.update({"md": cbody, "quiz": quiz, "mots": cwc, "duree": minutes,
+                     "fondamental_titre": titles.get(info["fondamental"], "")})
+        center["cours"] = info
+        qhtml = ""
+        for n, q in enumerate(quiz, 1):
+            opts = "".join(("<li class=\"ok\">" if k == q["answer"] else "<li>") + inline(c) + "</li>"
+                           for k, c in enumerate(q["choices"]))
+            qhtml += (f'<div class="quiz"><p><b>{n}. {inline(q["q"])}</b></p><details><summary>Voir la réponse'
+                      f'</summary><ol type="a">{opts}</ol><p>{inline(q["why"])}</p></details></div>')
+        head = f"<p class=\"meta\">{minutes} min · {cwc} mots"
+        if info["fondamental"]:
+            head += f" · fondamental {html.escape(info['fondamental'])}"
+            if info["fondamental_titre"]:
+                head += f" : {html.escape(info['fondamental_titre'])}"
+        head += "</p>"
+        page.section("cours", "Cours : " + (info["titre"] or "ta leçon"),
+                     "Pour toi seul, non publié. Aussi dans l'onglet Formation du centre, avec le quiz interactif.",
+                     head + f'<div class="course">{md_to_html(cbody)}</div>'
+                     + (f'<h3>Quiz</h3>{qhtml}' if qhtml else ""))
+    elif os.path.exists(p("brief_fr.md")):
+        _, body = front_matter(read(p("brief_fr.md")))
+        page.section("brief", "Brief personnel", "Pour toi seul, non publié.",
+                     page.rich("Brief personnel", md_to_html(body)))
+        add("Pour toi (non publié)", "Brief personnel", "rich", body)
+    else:
+        rep.warn("cours_fr.md", "missing")
+    if os.path.exists(p("livraison_fr.md")):
+        _, body = front_matter(read(p("livraison_fr.md")))
+        page.section("livraison", "Note de livraison", "Pour toi seul, non publié.",
+                     page.rich("Note de livraison", md_to_html(body)))
+        add("Pour toi (non publié)", "Note de livraison", "rich", body)
+    else:
+        rep.warn("livraison_fr.md", "missing")
 
     # 7. Checks
     items = [f'<li class="ok">{html.escape(s)}</li>' for s in stats]
@@ -518,7 +700,8 @@ def main():
     page.nav.insert(0, page.nav.pop())
 
     labels = {"daily": "The Daily", "flagship": "The Flagship", "labnotes": "Lab Notes",
-              "deepwater": "Deep Water Report", "kit": "Kit de posts", "item": "Élément seul"}
+              "deepwater": "Deep Water Report", "kit": "Kit de posts", "item": "Élément seul",
+              "cours": "Cours"}
     dlabel = dt.date.fromisoformat(date).strftime("%d/%m/%Y")
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
            f'<meta name="viewport" content="width=device-width,initial-scale=1">'

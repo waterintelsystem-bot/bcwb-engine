@@ -1,4 +1,4 @@
-# RUN.md · consignes d'exécution du BCWB (V7.4)
+# RUN.md · consignes d'exécution du BCWB (V7.5)
 
 Ce fichier dit à Claude comment exécuter une production du BCWB, qu'il soit lancé par une tâche planifiée, par le centre de contrôle ou par Lionel dans une conversation. `PROMPT.md` fait autorité sur tout le reste : la ligne éditoriale, le ton, les formats, la prudence.
 
@@ -8,9 +8,9 @@ Centre de contrôle BCWB : https://claude.ai/artifact/CELMUGqJ5ZgYYXU2kzEAVd
 
 1. Le dépôt est cloné par la consigne de la tâche. Place-toi dans son dossier.
 2. Installe les dépendances : `pip install -r requirements.txt --break-system-packages` (en silence si elles sont déjà là).
-3. Lis `PROMPT.md` en entier. C'est ta consigne. Ne travaille jamais de mémoire sur une version ancienne.
+3. Lis `PROMPT.md` en entier, puis `PROGRAMME.md` (le programme de la formation de Lionel). C'est ta consigne. Ne travaille jamais de mémoire sur une version ancienne.
 4. Établis la date du jour dans le fuseau Europe/Paris. Toutes les dates de dossiers et de fichiers sont des dates de Paris.
-5. Charge les outils du centre : ToolSearch avec la requête « select:ArtifactData ». L'outil Artifact sert aux images.
+5. Charge les outils du centre : ToolSearch avec la requête « select:ArtifactData ». L'outil Artifact sert aux images. Si ces outils n'existent pas dans ta session, utilise ceux du serveur claude-artifacts (ToolSearch « claude-artifacts db ») : `db_get`, `db_list`, `db_write` (lecture et écriture de la base, `slug` = l'URL du centre) et `upload_asset` (images) ; les opérations sont les mêmes, seuls les noms changent.
 6. Personne ne répond pendant une tâche planifiée : ne pose aucune question. Prends la lecture la plus raisonnable et dis laquelle dans `livraison_fr.md`.
 
 ## 2. Modes
@@ -48,23 +48,25 @@ Le texte de la commande suit la consigne de la tâche. Commandes reconnues :
   - `note` : la Substack Note du jour (`notes.md`, une seule Note) ;
   - `accroche` : le post d'accroche du vendredi (`linkedin_post_vendredi.md`), tiré du Flagship de ce vendredi (lis le pack `flagship_<date>` du centre ; s'il n'existe pas, écris-le à partir de la semaine écoulée) ;
   - `newsletter` : The Week in Water du samedi (`linkedin_newsletter.md`), tirée du Flagship de la veille, lu dans le centre.
-  Chaque post a son visuel (`image:` dans l'en-tête, une carte dans `visuals.json`). `brief_fr.md` et `livraison_fr.md` tiennent en cinq lignes chacun.
+  Chaque post a son visuel (`image:` dans l'en-tête, une carte dans `visuals.json`). `cours_fr.md` est une mini-leçon (`PROMPT.md`, section 13) ; `livraison_fr.md` tient en cinq lignes.
 - « visuel [type] [date] » : **refais seulement le visuel** de cet élément. Lis dans le centre la version la plus récente de l'élément (pack `item_<date>_<type>`, sinon le pack du jour `daily_<date>` ou `flagship_<date>`, sinon le kit qui couvre la date), **recopie son texte et son premier commentaire à l'identique**, et produis un nouveau visuel (autre angle ou autre chiffre du même texte, toujours sourcé). Dossier : `out/item_<date>_<type>-visuel/`. Mêmes fichiers que « seul », texte inchangé.
 - « labnotes [sujet] » ou « deepwater [thème] » : étude sur ce sujet, datée d'aujourd'hui.
 - « labnotes sujet-id [id] » ou « deepwater sujet-id [id] » : étude sur le sujet `[id]` de la collection `sujets` du centre ; lis ce document et suis-le. Dossier daté de la **date du sujet** (son champ `date`), pour que le centre le place au bon jour : `out/labnotes_<date du sujet>/`. Puis `pack_id` et `produced_at` comme en mode ETUDES.
 - « sujets », « sujets labnotes », « sujets deepwater » : propositions (section 4).
 - « quotidien [date] », « flagship [date] » : l'édition de cette date.
-- « brief [date] » : le brief seul d'une édition déjà produite.
+- « cours [date] » : le cours seul d'une édition déjà produite (lis son pack dans le centre). Dossier : `out/cours_<date>_edition/`.
+- « cours sujet [id] : [question] » : un cours à la demande sur cette question ou cette notion, lancé depuis l'onglet Formation du centre. Dossier : `out/cours_<date du jour>_<id>/`, avec l'`[id]` donné par la commande.
+- « cours fondamental [ID] » : le fondamental `[ID]` de `PROGRAMME.md` en cours complet, même s'il a déjà été fait. Dossier : `out/cours_<date du jour>_fondamental-<id en minuscules>/`.
 
 Dans une conversation, tu peux poser une question avant un travail long si la commande est ambiguë. Lancé par le centre ou une tâche, prends la lecture la plus raisonnable.
 
 ## 3. Chaîne de production
 
 1. Recherches web, une par rubrique et par zone, comme le décrit la section 14 de `PROMPT.md`. Jamais de chiffre d'actualité tiré de ta mémoire.
-2. Écris les fichiers du dossier avec les noms exacts de la section 16 de `PROMPT.md`.
+2. Écris les fichiers du dossier avec les noms exacts de la section 16 de `PROMPT.md`, dont `cours_fr.md` (section 5 ci-dessous).
 3. Lance `python3 bcwb_pack.py out/<dossier> --strict`.
 4. Lis `out/<dossier>/pack_report.json`. Corrige les fichiers et relance, trois fois au plus. Ouvre chaque image et vérifie-la (texte coupé, chevauchement, chiffre différent du texte).
-5. Publie le pack dans le centre (section 4).
+5. Publie le pack dans le centre (section 4), puis enregistre les concepts du cours (section 5).
 6. Envoie à Lionel, avec `SendUserFile` (statut `proactive` dans une tâche planifiée) : `pack.html`, puis l'archive `<dossier>_pack.zip`.
 7. Termine par un message de trois lignes au plus : ce qui est prêt, les alertes restantes, l'heure de publication prévue.
 
@@ -106,13 +108,30 @@ Ne modifie jamais un sujet existant, sauf pour ajouter `pack_id` et `produced_at
 
 Si une étape du centre échoue (outil absent, refus, erreur), continue : envoie quand même `pack.html` et le zip, et dis précisément ce qui a échoué dans `livraison_fr.md` et dans le message final.
 
-## 5. Interdits
+## 5. Le cours de Lionel et la collection `concepts`
+
+Chaque pack contient `cours_fr.md`, écrit selon la section 13 de `PROMPT.md` et le programme de `PROGRAMME.md`.
+
+**Avant d'écrire le cours :**
+
+1. Liste la collection `concepts` du centre (« list », limite 1000). Chaque document est un concept déjà enseigné (`type: "concept"`) ou un fondamental déjà fait (`type: "fondamental"`, id `F-R01`, `F-F07`…).
+2. Daily et Flagship : choisis le fondamental du jour. Piste du jour de la date du pack (lundi R, mardi F, mercredi L, jeudi M, vendredi E) ; prends dans `PROGRAMME.md` le premier fondamental de cette piste sans document `F-<ID>`. Si toute la piste est faite, applique la règle « révision » de `PROGRAMME.md`. Un kit, un élément seul ou une étude n'ont pas de fondamental.
+3. Pour chaque concept du cours, regarde s'il est déjà dans `concepts` : s'il y est, rappelle-le en une ligne et approfondis ; sinon, enseigne-le en entier.
+
+**Après la publication du pack** (section 4), enregistre le cours dans `concepts`, en une seule écriture « batch » :
+
+- un document par concept de l'en-tête `concepts` **absent** de la collection : `doc_id` = son identifiant, champs `{"type": "concept", "label": "<libellé>", "pack_id": "<dossier du pack>", "date": "<AAAA-MM-JJ>", "created_at": "<ISO>"}` ;
+- si le cours traite un fondamental absent de la collection : `doc_id` = `F-<ID>` (par exemple `F-R05`), champs `{"type": "fondamental", "label": "<intitulé de PROGRAMME.md>", "pack_id": "<dossier du pack>", "date": "<AAAA-MM-JJ>", "created_at": "<ISO>"}`.
+
+Ne modifie jamais un document existant de `concepts` et n'en supprime aucun. Si l'écriture échoue, dis-le dans `livraison_fr.md` : le fondamental sera refait par le cours suivant de la piste.
+
+## 6. Interdits
 
 - Ne publie rien sur Substack, LinkedIn ou ailleurs. N'envoie rien à personne d'autre que Lionel.
 - Ne modifie pas le dépôt GitHub : pas de commit, pas de push.
 - Ne remplis jamais le champ « Holdings disclosure ».
 - Ne recopie jamais un jeton ou un identifiant dans un message, un fichier produit ou le centre.
 
-## 6. En cas d'échec
+## 7. En cas d'échec
 
 Si une source est inaccessible, si un script échoue ou si une étape bloque : termine quand même avec ce que tu as, livre le dossier et la page, et explique précisément le problème dans `livraison_fr.md` (quoi, où, ce qui manque, ce que Lionel doit vérifier). Si `bcwb_pack.py` lui-même ne fonctionne pas, envoie les fichiers `.md` bruts du dossier.

@@ -6,7 +6,8 @@ Le moteur du Blue Contrarian Water Brief. Il fait la veille, les recherches, le 
 
 | Fichier | Rôle | Tu le modifies ? |
 | --- | --- | --- |
-| `PROMPT.md` | La consigne éditoriale complète (V7.1) | Oui, quand tu fais évoluer la ligne |
+| `PROMPT.md` | La consigne éditoriale complète (V7.5) | Oui, quand tu fais évoluer la ligne |
+| `PROGRAMME.md` | Le programme de ta formation : 5 pistes, 100 fondamentaux, dans l'ordre | Oui, pour ajouter ou réordonner des fondamentaux |
 | `RUN.md` | Comment Claude exécute une production | Rarement |
 | `SUJETS.md` | Ancienne file des sujets, lue en secours (la file vit dans le centre de contrôle) | Rarement |
 | `bcwb_visuals.py` | Fabrique les images et le carrousel | Non |
@@ -64,12 +65,20 @@ Tout se pilote depuis l'artefact **Centre BCWB** (lien dans `RUN.md`) :
 ## 4. Au quotidien
 
 1. À la notification, ouvre la session et télécharge `pack.html`. Ouvre-le dans ton navigateur (ordinateur ou téléphone).
-2. Lis d'abord **Checks**, en haut : les contrôles automatiques (longueurs, mots bannis, tirets, formules qui pourraient passer pour un conseil, images manquantes). Puis lis le **brief** et la **note de livraison** en bas de page.
+2. Lis d'abord **Checks**, en haut : les contrôles automatiques (longueurs, mots bannis, tirets, formules qui pourraient passer pour un conseil, images manquantes). Puis la **note de livraison** en bas de page. Le **cours** du jour est aussi dans la page, mais il se lit mieux dans l'onglet **Formation** du centre (quiz interactif, révisions).
 3. **Substack** : bouton Copier sur le titre, puis le sous-titre, puis la partie 1. Insère le paywall de Substack, puis colle la partie 2. Les cadres orange marquent où va chaque image : supprime la ligne `[Image : …]` et insère l'image du même nom (rubrique Visuels de la page). Complète la ligne « Holdings disclosure ». Programme l'envoi à 7 h.
 4. **LinkedIn** : chaque post se colle tel quel, en texte brut. Le premier commentaire (avec le lien) se colle juste après la publication. Pour un carrousel, télécharge le PDF depuis la page et ajoute-le comme document au post. La newsletter du samedi se colle comme un article.
 5. **Substack Notes** : une par jour, à coller telle quelle.
 
 L'archive zip contient tout : les fichiers sources, les images, le PDF du carrousel et la page.
+
+## 4 bis. Ta formation
+
+Chaque contenu arrive avec **son cours** en français (`cours_fr.md`), qui remplace l'ancien brief : la leçon tirée du contenu (d'où viennent les données, à quoi elles servent, qui s'en sert ; les approches finance, hydrologie, droit et histoire ; l'atelier d'écriture), **un fondamental** du programme (`PROGRAMME.md`), un cas pratique avec corrigé, les questions qu'on pourrait te poser, les points de vigilance, un glossaire et un quiz. Compte 20 à 30 minutes par jour ouvré.
+
+Le programme a cinq pistes, une par jour : lundi ressource et technologies (R), mardi finance de l'eau (F), mercredi droit, normes et histoire (L), jeudi marchés (M), vendredi écriture et métier de média (E). Chaque cours prend le premier fondamental de la piste du jour qui n'a pas encore été fait ; la collection `concepts` du centre garde la trace de ce qui a été enseigné, pour que rien ne soit expliqué deux fois.
+
+Dans le centre, onglet **Formation** : le dernier cours, l'avancement des cinq pistes, tous tes cours (filtres, recherche), l'index des notions, le quiz de chaque cours et la **révision** du jour (les questions reviennent 1, 3, 7, 16 puis 35 jours après une bonne réponse, le lendemain après une erreur). Tu peux aussi demander un cours sur n'importe quelle question, ou te faire enseigner un fondamental en avance.
 
 ## 5. Valider un sujet de Lab Notes ou de Deep Water Report
 
@@ -95,7 +104,7 @@ Dans une nouvelle conversation Claude, colle (en remplaçant le pseudo et la com
 Attache le dépôt ton-pseudo/bcwb-engine et clone-le. Lis RUN.md puis PROMPT.md, et exécute en mode à la demande : labnotes [ton sujet]
 ```
 
-Toutes les commandes de `PROMPT.md` marchent : `sujets`, `deepwater [thème]`, `quotidien [date]`, `flagship [date]`, `brief [date]`.
+Toutes les commandes de `PROMPT.md` marchent : `sujets`, `deepwater [thème]`, `quotidien [date]`, `flagship [date]`, `cours [date]`, `cours sujet [id] : [question]`, `cours fondamental [ID]`.
 
 ## 7. Faire évoluer le système
 
