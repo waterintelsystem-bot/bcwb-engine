@@ -646,10 +646,12 @@ def main():
         if fmt in ("daily", "flagship") and not info["fondamental"]:
             rep.warn("cours_fr.md", "no fondamental: a daily or flagship course teaches one (PROGRAMME.md)")
         cwc = word_count(cbody)
-        if fmt in COURSE_WORDS:
-            check_range(rep, "cours_fr.md", cwc, COURSE_WORDS[fmt], "words")
-        if len(quiz) < QUIZ_MIN.get(fmt, 2):
-            rep.warn("cours_fr.md", f"{len(quiz)} quiz questions, expected at least {QUIZ_MIN.get(fmt, 2)}")
+        # a catch-up course (cours_<date>_daily, ..._flagship) follows the targets of its edition
+        cfmt = item_type if fmt == "cours" and item_type in COURSE_WORDS else fmt
+        if cfmt in COURSE_WORDS:
+            check_range(rep, "cours_fr.md", cwc, COURSE_WORDS[cfmt], "words")
+        if len(quiz) < QUIZ_MIN.get(cfmt, 2):
+            rep.warn("cours_fr.md", f"{len(quiz)} quiz questions, expected at least {QUIZ_MIN.get(cfmt, 2)}")
         minutes = info["duree"] or max(1, round(cwc / 220))
         stats.append(f"Cours : {cwc} mots, environ {minutes} min, {len(quiz)} questions de quiz")
         info.update({"md": cbody, "quiz": quiz, "mots": cwc, "duree": minutes,
