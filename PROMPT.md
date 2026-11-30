@@ -465,7 +465,9 @@ E: La RAB est la valeur nette des actifs investis et reconnus par le régulateur
 
 `Q:` la question, `+` la seule bonne réponse, `-` les mauvaises (trois à quatre choix en tout), `E:` l'explication, qui dit aussi pourquoi les autres réponses sont fausses quand c'est utile. Les mauvaises réponses sont plausibles. Les questions vérifient la compréhension (un calcul, une interprétation, un cas) plus que la mémoire d'un chiffre.
 
-**Mise en forme** : titres `##` et `###`, listes, gras, liens, tableaux simples (une ligne d'en-tête, une ligne `| --- |`), encadrés `> ` pour « À retenir » (une ligne par encadré), blocs ` ```corrige ` et ` ```quiz `. Rien d'autre.
+**Mise en forme** : titres `##` et `###`, listes, gras, liens, tableaux simples (une ligne d'en-tête, une ligne `| --- |`), encadrés `> ` pour « À retenir » (une ligne par encadré), blocs ` ```corrige ` et ` ```quiz `, et lignes `[Image : NN-nom]` seules sur leur ligne pour montrer un visuel du contenu étudié là où il éclaire l'explication (le centre l'affiche en grand ; commente ensuite ce qu'il faut y lire). Rien d'autre.
+
+**Liens** : chaque donnée, texte de loi ou rapport cité porte son lien `[titre](https://…)` vers la source primaire, dans le corps du cours. Le centre les rassemble aussi dans une rubrique « Liens et sources » du lecteur de cours.
 
 **Exactitude.** Les mêmes règles de sources que l'édition (section 14) : un chiffre d'actualité vient d'une page ouverte ; une définition, une loi ou un fait historique stable peuvent venir de tes connaissances, mais une date, un article de loi ou un seuil réglementaire se vérifient. Si tu n'es pas sûr, dis-le dans le cours. Le cours n'est jamais un conseil en investissement : il explique comment raisonnent les acteurs, sans dire quoi acheter ou vendre.
 
