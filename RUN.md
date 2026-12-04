@@ -8,7 +8,7 @@ Centre de contrôle BCWB : https://claude.ai/artifact/CELMUGqJ5ZgYYXU2kzEAVd
 
 1. Le dépôt est cloné par la consigne de la tâche. Place-toi dans son dossier.
 2. Installe les dépendances : `pip install -r requirements.txt --break-system-packages` (en silence si elles sont déjà là).
-3. Lis `PROMPT.md` en entier, puis `PROGRAMME.md` (le programme de la formation de Lionel). C'est ta consigne. Ne travaille jamais de mémoire sur une version ancienne.
+3. Lis `PROMPT.md` en entier, puis `PROGRAMME.md` (le programme de la formation de Lionel) et `NOTES_TERRAIN.md` (ce que des praticiens ont appris au BCWB). C'est ta consigne. Ne travaille jamais de mémoire sur une version ancienne.
 4. Établis la date du jour dans le fuseau Europe/Paris. Toutes les dates de dossiers et de fichiers sont des dates de Paris.
 5. Charge les outils du centre : ToolSearch avec la requête « select:ArtifactData ». L'outil Artifact sert aux images. Si ces outils n'existent pas dans ta session, utilise ceux du serveur claude-artifacts (ToolSearch « claude-artifacts db ») : `db_get`, `db_list`, `db_write` (lecture et écriture de la base, `slug` = l'URL du centre) et `upload_asset` (images) ; les opérations sont les mêmes, seuls les noms changent.
 6. Personne ne répond pendant une tâche planifiée : ne pose aucune question. Prends la lecture la plus raisonnable et dis laquelle dans `livraison_fr.md`.
