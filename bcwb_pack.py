@@ -270,6 +270,18 @@ def parse_course(text):
     return info, body, quiz, problems
 
 
+def course_md_for_page(md, images):
+    """Drop [Image : id] lines whose visual is not in this folder (a catch-up course shows the source pack's
+    visuals in the control centre; pack.html has no copy of them)."""
+    keep = []
+    for ln in md.split("\n"):
+        m = IMG_RE.match(ln.strip())
+        if m and m.group(1).strip() not in (images or {}):
+            continue
+        keep.append(ln)
+    return "\n".join(keep)
+
+
 def programme_titles():
     """Fundamental ID -> title, read from PROGRAMME.md next to this script."""
     out = {}
@@ -671,7 +683,7 @@ def main():
         head += "</p>"
         page.section("cours", "Cours : " + (info["titre"] or "ta leçon"),
                      "Pour toi seul, non publié. Aussi dans l'onglet Formation du centre, avec le quiz interactif.",
-                     head + f'<div class="course">{md_to_html(cbody)}</div>'
+                     head + f'<div class="course">{md_to_html(course_md_for_page(cbody, images), images)}</div>'
                      + (f'<h3>Quiz</h3>{qhtml}' if qhtml else ""))
     elif os.path.exists(p("brief_fr.md")):
         _, body = front_matter(read(p("brief_fr.md")))
