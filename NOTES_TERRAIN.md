@@ -4,7 +4,7 @@ Retours de professionnels du secteur, reçus par Lionel. Ils font autorité sur 
 
 ## 2026-12-04 · Marché de l'eau australien (Ruralco Water, marketing et opérations)
 
-Réponse à un post LinkedIn du BCWB sur le Murray-Darling. Crédit public : à confirmer par Lionel.
+Réponse à un post LinkedIn du BCWB sur le Murray-Darling. Le 4 décembre, Ruralco Water a accepté de contribuer à une prochaine publication : crédit « Ruralco Water » possible, mais tout texte qui reprend son analyse lui est soumis par Lionel avant publication. Les productions écrivent ce texte en brouillon et le signalent dans `livraison_fr.md` ; elles ne le publient jamais d'elles-mêmes. Lionel suit tout le bassin (nord et sud).
 
 - **Droits permanents (entitlements).** Leur prix n'est pas tiré par la pluie de la saison seule. Fin 2026, le marché est surtout influencé par un manque d'acheteurs et une hausse des vendeurs qui cèdent une partie de leurs actifs pour lever du capital. Beaucoup de demandes de vente sont faites dans l'urgence : coûts des intrants plus élevés et pression sur plusieurs filières agricoles.
   - Conséquence éditoriale : la formule « Allocation prices answer to the season; entitlement prices answer to Canberra » est trop simple. Les droits répondent aussi, et en ce moment d'abord, à l'équilibre acheteurs-vendeurs et à la trésorerie des exploitations. Ne plus l'employer telle quelle.
