@@ -12,3 +12,16 @@ Réponse à un post LinkedIn du BCWB sur le Murray-Darling. Le 4 décembre, Rura
 - **SDLAM.** Les professionnels ne spéculent pas sur ce que fera le Commonwealth face au manque de 265 GL. Ils attendent sa position officielle après la consultation publique close le 1er novembre 2026. Le BCWB fait de même : décrire les options possibles et leurs mécanismes, jamais annoncer ou parier sur une décision.
 - **Brouillon en attente.** `brouillons/2026-12-04_ruralco_permanents.md` (encadré « Permanent water isn't waiting for rain » et version LinkedIn). Les productions ne le publient pas et ne le recopient pas tant que son statut n'est pas « validé ».
 - **Sources recommandées.** Waterexchange (waterexchange.com.au), plateforme d'échange dont Elders affiche le module (iframe) sur ses pages de marché. Ruralco Water publie aussi des newsletters et un flux d'actualité du marché (voir `PROMPT.md`, section 14). Sources commerciales : toujours les recouper.
+
+## 2026-12-09 · Newsletter « Southern Basin Market Update & Opportunities » (Ruralco Water)
+
+Reçue par Lionel le 9 décembre 2026 (usage interne ; chiffres publiables seulement avec l'accord de Ruralco Water, demandé le même jour). Ce sont des annonces et des ventes listées par un courtier, pas des moyennes officielles.
+
+- Calendrier : risque de déversement Victoria Murray le 10 décembre ; ouverture de l'IVT Goulburn le 16 décembre ; IVT Murrumbidgee « en surveillance » ; WaterNSW fermé du 22 décembre au 4 janvier (8 h).
+- Allocation à terme : 1 000 ML Victoria Murray sous le Choke (zone 7), vente à 375 $/ML, livraison octobre 2027.
+- Droits permanents vendus : zone 7 haute fiabilité 7 250 $/ML (20 ML) ; zone 6 (au-dessus du Choke) haute fiabilité 4 450 $/ML (252,4 ML) ; Goulburn 1A faible fiabilité 550 $/ML.
+- Prix demandés : zone 7 HR 6 850-7 750 ; SA Murray classe 3A 8 000-8 200 ; Murrumbidgee HS 8 700-9 200 et GS (MIA) 2 370-2 550 ; NSW Murray sous le Choke HS 8 800-8 900 ; Goulburn 1A/1B HR 3 950-4 200 ; Lower Broken Creek 6B HR 6 850-7 300 ; Upper Lachlan GS 1 870 ; nappes : Lower Murrumbidgee Deep 4 000, Katunga 2 000, Campaspe Deep Lead 1 900 ($/ML).
+- Baux de 5 ans (offres de vendeurs, $/ML/an) : zone 7 HR 340-395 ; SA classe 3 380-440 ; Murrumbidgee HS 350-440 ; Goulburn 1 HR 230-255 ; zone 6 HR 225-235 ; GS NSW 99-145 ; faible fiabilité 55-110.
+- Report (carryover) : vendeurs Goulburn zone 1 à 45-50 $/ML ; acheteurs de 5 à 50 $/ML selon les produits.
+- Parts de livraison (delivery shares) Goulburn 1A, Rochester : 12 000 $ par part plus frais.
+- Lectures utiles : prime du Barmah Choke (zone 7 contre zone 6, ventes) d'environ 63 % ; rendement locatif brut d'environ 4,7 à 5,4 % en zone 7 HR ; écart HS/GS Murrumbidgee d'environ 3,6 fois.
