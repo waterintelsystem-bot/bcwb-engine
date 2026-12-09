@@ -24,4 +24,4 @@ Reçue par Lionel le 9 décembre 2026 (usage interne ; chiffres publiables seule
 - Baux de 5 ans (offres de vendeurs, $/ML/an) : zone 7 HR 340-395 ; SA classe 3 380-440 ; Murrumbidgee HS 350-440 ; Goulburn 1 HR 230-255 ; zone 6 HR 225-235 ; GS NSW 99-145 ; faible fiabilité 55-110.
 - Report (carryover) : vendeurs Goulburn zone 1 à 45-50 $/ML ; acheteurs de 5 à 50 $/ML selon les produits.
 - Parts de livraison (delivery shares) Goulburn 1A, Rochester : 12 000 $ par part plus frais.
-- Lectures utiles : prime du Barmah Choke (zone 7 contre zone 6, ventes) d'environ 63 % ; rendement locatif brut d'environ 4,7 à 5,4 % en zone 7 HR ; écart HS/GS Murrumbidgee d'environ 3,6 fois.
+- Lectures utiles : prime du Barmah Choke (zone 7 contre zone 6, ventes) d'environ 63 % ; rendement locatif brut d'environ 4,7 à 5,5 % en zone 7 HR (5,5 à 6,5 % en Goulburn 1 HR sur les prix demandés) ; écart HS/GS Murrumbidgee d'environ 3,6 fois.
