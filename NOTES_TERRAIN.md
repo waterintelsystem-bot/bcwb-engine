@@ -4,18 +4,19 @@ Retours de professionnels du secteur, reçus par Lionel. Ils font autorité sur 
 
 ## 2026-12-04 · Marché de l'eau australien (Ruralco Water, marketing et opérations)
 
-Réponse à un post LinkedIn du BCWB sur le Murray-Darling. Le 4 décembre, Ruralco Water a accepté de contribuer à une prochaine publication : crédit « Ruralco Water » possible, mais tout texte qui reprend son analyse lui est soumis par Lionel avant publication. Les productions écrivent ce texte en brouillon et le signalent dans `livraison_fr.md` ; elles ne le publient jamais d'elles-mêmes. Lionel suit tout le bassin (nord et sud).
+Réponse à un post LinkedIn du BCWB sur le Murray-Darling. Le 4 décembre, Ruralco Water a accepté de contribuer (texte validé le 10 décembre) à une prochaine publication : crédit « Ruralco Water » possible, mais tout texte qui reprend son analyse lui est soumis par Lionel avant publication. Les productions écrivent ce texte en brouillon et le signalent dans `livraison_fr.md` ; elles ne le publient jamais d'elles-mêmes. Lionel suit tout le bassin (nord et sud).
 
 - **Droits permanents (entitlements).** Leur prix n'est pas tiré par la pluie de la saison seule. Fin 2026, le marché est surtout influencé par un manque d'acheteurs et une hausse des vendeurs qui cèdent une partie de leurs actifs pour lever du capital. Beaucoup de demandes de vente sont faites dans l'urgence : coûts des intrants plus élevés et pression sur plusieurs filières agricoles.
   - Conséquence éditoriale : la formule « Allocation prices answer to the season; entitlement prices answer to Canberra » est trop simple. Les droits répondent aussi, et en ce moment d'abord, à l'équilibre acheteurs-vendeurs et à la trésorerie des exploitations. Ne plus l'employer telle quelle.
 - **Allocations temporaires.** Très sensibles aux conditions de la saison et aux fondamentaux : régime des pluies, restrictions d'échange, eau disponible, programmes de cultures irriguées de l'année, et hausse des cultures pérennes (vergers, vignes, amandiers), qui rendent la demande moins flexible. Tous ces facteurs jouent sur l'offre et la demande au fil de la saison.
 - **SDLAM.** Les professionnels ne spéculent pas sur ce que fera le Commonwealth face au manque de 265 GL. Ils attendent sa position officielle après la consultation publique close le 1er novembre 2026. Le BCWB fait de même : décrire les options possibles et leurs mécanismes, jamais annoncer ou parier sur une décision.
-- **Brouillon en attente.** `brouillons/2026-12-04_ruralco_permanents.md` (encadré « Permanent water isn't waiting for rain » et version LinkedIn). Les productions ne le publient pas et ne le recopient pas tant que son statut n'est pas « validé ».
+- **Texte validé.** `brouillons/2026-12-04_ruralco_permanents.md`, validé par Ruralco Water le 10 décembre 2026 : à publier dans The Daily du jeudi 17 décembre 2026 (encadré après « The big one ») et en post LinkedIn le même jour, tel quel. Écrire « Ruralco Water », jamais « Ruralco ». Pour un lecteur australien, « Canberra » ne veut rien dire comme acteur du marché : parler du Commonwealth seulement pour les rachats (buybacks) et le SDLAM.
+- Ruralco Water accepte qu'on reste en contact pour d'autres mises à jour : tout nouveau texte qui la cite lui est soumis avant publication.
 - **Sources recommandées.** Waterexchange (waterexchange.com.au), plateforme d'échange dont Elders affiche le module (iframe) sur ses pages de marché. Ruralco Water publie aussi des newsletters et un flux d'actualité du marché (voir `PROMPT.md`, section 14). Sources commerciales : toujours les recouper.
 
 ## 2026-12-09 · Newsletter « Southern Basin Market Update & Opportunities » (Ruralco Water)
 
-Reçue par Lionel le 9 décembre 2026 (usage interne ; chiffres publiables seulement avec l'accord de Ruralco Water, demandé le même jour). Ce sont des annonces et des ventes listées par un courtier, pas des moyennes officielles.
+Reçue par Lionel le 9 décembre 2026 (accord de Ruralco Water le 10 décembre pour les chiffres repris dans le texte validé ; pour tout autre usage public, redemander). Ce sont des annonces et des ventes listées par un courtier, pas des moyennes officielles.
 
 - Calendrier : risque de déversement Victoria Murray le 10 décembre ; ouverture de l'IVT Goulburn le 16 décembre ; IVT Murrumbidgee « en surveillance » ; WaterNSW fermé du 22 décembre au 4 janvier (8 h).
 - Allocation à terme : 1 000 ML Victoria Murray sous le Choke (zone 7), vente à 375 $/ML, livraison octobre 2027.
