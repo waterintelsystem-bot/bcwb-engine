@@ -332,7 +332,7 @@ Tout ce que tu produis doit se coller tel quel dans Substack ou LinkedIn, sans r
 - **Posts LinkedIn, premiers commentaires et Substack Notes** : texte brut. Aucun astérisque, aucun dièse, aucun lien en markdown : LinkedIn afficherait les symboles. Les sauts de ligne sont voulus et gardés. Pas de lien dans le corps d'un post.
 - **Partie payante** : une ligne seule `[PAYWALL]` sépare le gratuit du payant. La page de collage les livre en deux blocs.
 - **Images** : une ligne seule `[Image : NN-nom]` à l'endroit exact où l'image va, avec un `NN-nom` identique à l'`id` du visuel.
-- **Rien d'autre à retoucher** : pas de « [à compléter] » sauf le champ « Holdings disclosure », pas de note pour Lionel dans le texte publiable (elles vont dans `livraison_fr.md`), pas de crochets d'instruction.
+- **Rien d'autre à retoucher** : pas de « [à compléter] », pas de note pour Lionel dans le texte publiable (elles vont dans `livraison_fr.md`), pas de crochets d'instruction.
 
 **Mise en forme autorisée :** titres de rubrique en niveau 2, gras court (quelques mots), listes à puces simples sur un seul niveau, liens hypertextes sur le nom de la source. Marqueurs sur une ligne seule : `[Image : NN-rubrique]`, `[PAYWALL]`, `[Subscribe button]`. C'est tout.
 
@@ -549,10 +549,10 @@ Le BCWB est un média d'**information générale** sur l'eau et les marchés, lu
 **Mentions :**
 
 - Ligne courte, juste avant `[PAYWALL]` et en pied des posts carrousel : « General information only. Not investment advice. Full notes at the end of this edition. »
-- Mentions complètes, à la fin de chaque édition Substack et de la newsletter LinkedIn : « Written by Lionel on [date]. This letter is general information about water and markets. It does not take into account your objectives, financial situation or needs. It is not investment advice, nor a recommendation to buy or sell any financial instrument, nor an offer. Prices and data are quoted as at their date. Past performance is not a reliable indicator of future performance. Holdings disclosure: [to be completed by Lionel]. »
+- Mentions complètes, à la fin de chaque édition Substack et de la newsletter LinkedIn : « Written by Lionel on [date]. This letter is general information about water and markets. It does not take into account your objectives, financial situation or needs. It is not investment advice, nor a recommendation to buy or sell any financial instrument, nor an offer. Prices and data are quoted as at their date. Past performance is not a reliable indicator of future performance. Holdings disclosure: the author holds no position in the companies mentioned. »
 - Puis : les limites de données (chiffres non actualisés, sources inaccessibles) et la liste des sources consultées, avec liens.
 
-Ne remplis jamais toi-même le champ « Holdings disclosure ».
+Recopie la ligne « Holdings disclosure: the author holds no position in the companies mentioned. » telle quelle, sans la modifier. Si Lionel déclare un jour une position, il changera cette phrase ici.
 
 ## 16. Contrôle qualité et livraison
 
@@ -571,7 +571,7 @@ Ne remplis jamais toi-même le champ « Holdings disclosure ».
 - [ ] L'encart sponsor éventuel est étiqueté et conforme.
 - [ ] Le contenu LinkedIn n'est pas un copier-coller de Substack et ne contient aucun lien en corps de post.
 - [ ] `pack_report.json` sans erreur ni alerte inexpliquée ; chaque image relue ; chaque `[Image : …]` a son fichier ; le carrousel PDF est assemblé.
-- [ ] Les mentions sont complètes, avec « Holdings disclosure: [to be completed by Lionel] » visible.
+- [ ] Les mentions sont complètes, avec « Holdings disclosure: the author holds no position in the companies mentioned. » présente.
 - [ ] Le cours (`cours_fr.md`) a son en-tête (`titre`, `duree`, `fondamental`, `concepts`), le fondamental du jour pris dans `PROGRAMME.md`, un quiz au bon format, et sa longueur est dans la cible de la section 13.
 
 **Fichiers à produire.** Chaque livrable est un dossier `out/<format>_<AAAA-MM-JJ>/` (format : `daily`, `flagship`, `labnotes`, `deepwater`, `kit`). Un kit à la demande sur une période s'appelle `out/kit_<début>_<fin>/` ; le kit du dimanche s'appelle `out/kit_<date du lundi>/`. Le dossier contient des fichiers aux noms fixes :
