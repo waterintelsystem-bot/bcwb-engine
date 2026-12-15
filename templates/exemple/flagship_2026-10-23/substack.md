@@ -58,4 +58,4 @@ Placeholder paid paragraph.
 
 - 29 October: placeholder event.
 
-Written by Lionel on 23 October 2026. This letter is general information about water and markets. It does not take into account your objectives, financial situation or needs. It is not investment advice, nor a recommendation to buy or sell any financial instrument, nor an offer. Prices and data are quoted as at their date. Past performance is not a reliable indicator of future performance. Holdings disclosure: [to be completed by Lionel].
+Written by Lionel on 23 October 2026. This letter is general information about water and markets. It does not take into account your objectives, financial situation or needs. It is not investment advice, nor a recommendation to buy or sell any financial instrument, nor an offer. Prices and data are quoted as at their date. Past performance is not a reliable indicator of future performance. Holdings disclosure: the author holds no position in the companies mentioned.

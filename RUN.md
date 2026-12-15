@@ -134,7 +134,7 @@ Ne modifie jamais un document existant de `concepts` et n'en supprime aucun. Si 
 
 - Ne publie rien sur Substack, LinkedIn ou ailleurs. N'envoie rien à personne d'autre que Lionel.
 - Ne modifie pas le dépôt GitHub : pas de commit, pas de push.
-- Ne remplis jamais le champ « Holdings disclosure ».
+- Recopie telle quelle la ligne « Holdings disclosure » définie dans PROMPT.md (section des mentions) ; ne l'invente ni ne la modifie jamais ici.
 - Ne recopie jamais un jeton ou un identifiant dans un message, un fichier produit ou le centre.
 
 ## 7. En cas d'échec
