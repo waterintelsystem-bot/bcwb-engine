@@ -91,11 +91,11 @@ URL du centre : https://claude.ai/artifact/CELMUGqJ5ZgYYXU2kzEAVd. Le centre aff
 **Un pack (édition, étude, kit) :**
 
 1. Lis une fois le centre : outil Artifact, action « read », avec son URL.
-2. Liste les fichiers à téléverser : `python3 bcwb_center.py files out/<dossier>` (images et PDF du carrousel).
-3. Téléverse-les : outil Artifact, action « publish », `url` = le centre, `file_paths` = ces fichiers (25 au plus par appel), `asset` = true.
-4. Écris `out/<dossier>/uploads.json` : un objet qui associe le nom de chaque fichier à l'id renvoyé, par exemple `{"daily_00-cover.png": "3f2a…"}`.
+2. Liste les fichiers à téléverser : `python3 bcwb_center.py files out/<dossier>` (images, PDF du carrousel et `pack.html`, que Lionel télécharge depuis le calendrier du centre).
+3. Téléverse-les : outil Artifact, action « publish », `url` = le centre, `file_paths` = ces fichiers (25 au plus par appel), `asset` = true. Si cet outil n'est pas disponible, utilise `upload_asset` du serveur claude-artifacts (slug `5af11ef5-e89f-4b5b-8535-06ab0e3134f8`, chaque fichier avec son nom et son chemin absolu).
+4. Écris `out/<dossier>/uploads.json` : un objet qui associe le nom de chaque fichier à l'id renvoyé, par exemple `{"daily_00-cover.png": "3f2a…", "pack.html": "9c0d…"}`.
 5. Lance `python3 bcwb_center.py finalize out/<dossier> out/<dossier>/uploads.json`. Il écrit `center_doc.json`.
-6. Écris le document : ArtifactData, collection `packs`, `doc_id` = le nom du dossier (par exemple `daily_2026-11-03`), `file_path` = `center_doc.json`. Fais d'abord un « get » : s'il existe déjà (relance du même jour), utilise « set » avec son `version` en `if_version` ; sinon « set » sans `if_version`.
+6. Écris le document : ArtifactData, collection `packs`, `doc_id` = le nom du dossier (par exemple `daily_2026-11-03`), `file_path` = `center_doc.json`. Fais d'abord un « get » : s'il existe déjà (relance du même jour), utilise « set » avec son `version` en `if_version` ; sinon « set » sans `if_version`. Si ton outil de base de données ne lit pas de fichier, utilise `db_write_files` du serveur claude-artifacts (slug ci-dessus, `path` = `packs/<dossier>`, `file_path` = le chemin absolu de `center_doc.json`, `ifVersion` si le document existe) : ne recopie jamais le JSON à la main, et ne laisse pas le pack hors du centre (le 10 décembre, le Daily n'y est pas arrivé pour cette raison).
 
 **Des propositions de sujets :** une écriture « batch » dans la collection `sujets`, un document par proposition, `doc_id` = `<type>-<date proposée>-<mot-clé>` (lettres minuscules, chiffres et tirets), avec ces champs :
 

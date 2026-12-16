@@ -7,7 +7,7 @@ center.json written by bcwb_pack.py.
 
 Usage:
     python3 bcwb_center.py files out/<pack folder>
-        Prints, one per line, the absolute paths of the images and the carousel PDF to upload to the
+        Prints, one per line, the absolute paths of the images, the carousel PDF and pack.html to upload to the
         control centre's asset store (Artifact tool, publish with url, file_paths, asset: true;
         at most 25 files per call).
 
@@ -40,6 +40,8 @@ def cmd_files(folder):
     files = [i["file"] for i in c.get("images", [])]
     if c.get("carousel_pdf_file"):
         files.append(c["carousel_pdf_file"])
+    if os.path.exists(os.path.join(folder, "pack.html")):
+        files.append("pack.html")  # the whole pack, downloadable from the centre's calendar
     for f in files:
         print(os.path.abspath(os.path.join(folder, f)))
 
@@ -63,7 +65,7 @@ def cmd_finalize(folder, uploads_path):
         if not pdf:
             missing.append(base)
     doc = {k: v for k, v in c.items() if k not in ("images", "carousel_pdf_file")}
-    doc.update({"images": images, "carousel_pdf": pdf,
+    doc.update({"images": images, "carousel_pdf": pdf, "pack_html": ids.get("pack.html"),
                 "created_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()})
     if missing:
         doc.setdefault("warnings", []).append({"where": "centre", "message": "images not uploaded: " + ", ".join(missing)})
@@ -86,7 +88,7 @@ def cmd_finalize(folder, uploads_path):
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(raw)
     print(out)
-    print(f"{len(images)} images, carousel PDF: {'yes' if pdf else 'no'}, {len(raw.encode('utf-8'))} bytes"
+    print(f"{len(images)} images, carousel PDF: {'yes' if pdf else 'no'}, pack.html: {'yes' if doc.get('pack_html') else 'no'}, {len(raw.encode('utf-8'))} bytes"
           + (f", NOT UPLOADED: {', '.join(missing)}" if missing else ""))
     if missing:
         sys.exit(1)
