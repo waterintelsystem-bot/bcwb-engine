@@ -41,7 +41,7 @@ import subprocess
 import sys
 import zipfile
 
-VERSION = "7.5"
+VERSION = "7.7"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 TARGET_WORDS = {  # Substack body, whole piece
@@ -438,6 +438,22 @@ def data_uri(path, mime):
 
 
 # ---------------------------------------------------------------- main
+FR_DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+
+def sydney_to_paris(date_str, plus_days, hm):
+    """Paris weekday (French) and 'HH:MM Paris' for hm Sydney time on date_str + plus_days (Sydney date)."""
+    try:
+        from zoneinfo import ZoneInfo
+        y, mo, dd = (int(x) for x in date_str.split("-"))
+        h, mi = (int(x) for x in hm.split(":"))
+        syd = dt.datetime(y, mo, dd, h, mi, tzinfo=ZoneInfo("Australia/Sydney")) + dt.timedelta(days=plus_days)
+        par = syd.astimezone(ZoneInfo("Europe/Paris"))
+        return FR_DAYS[par.weekday()], par.strftime("%H:%M") + " Paris"
+    except Exception:
+        return "", ""
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("edition_dir")
@@ -458,8 +474,10 @@ def main():
     if item_type:
         center["item"] = item_type
 
-    def add(group, label, kind, text="", meta="", day="", time="", image=""):
+    def add(group, label, kind, text="", meta="", day="", time="", image="", src=""):
         piece = {"group": group, "label": label, "kind": kind, "meta": meta}
+        if src:
+            piece["file"] = src  # source file name: lets the control centre place the piece in its calendar slot
         if image:
             piece["image"] = image
         if kind == "rich":
@@ -577,8 +595,11 @@ def main():
         check_range(rep, "linkedin_newsletter.md", wc, LINKEDIN_NEWSLETTER_WORDS, "words")
         li += page.plain("Newsletter title", meta.get("title", ""))
         li += page.rich("Newsletter body (The Week in Water)", md_to_html(body, images), f"{wc} words")
-        add("LinkedIn", "Titre de la newsletter", "plain", meta.get("title", ""), "", "samedi", "9:00 Paris")
-        add("LinkedIn", "Newsletter The Week in Water", "rich", body, f"{wc} mots", "samedi", "9:00 Paris")
+        nd, nt = meta.get("day", ""), meta.get("time", "")
+        if not (nd and nt):
+            nd, nt = sydney_to_paris(date, 2, "08:30")  # V7.7: Sunday 8:30 Sydney, Saturday evening in Paris
+        add("LinkedIn", "Titre de la newsletter", "plain", meta.get("title", ""), "", nd, nt, src="linkedin_newsletter.md")
+        add("LinkedIn", "Newsletter The Week in Water", "rich", body, f"{wc} mots", nd, nt, src="linkedin_newsletter.md")
 
     def day_key(f):
         meta_ = front_matter(read(f))[0]
@@ -610,7 +631,7 @@ def main():
         if img and img in images:
             li += (f'<div class="piece"><img src="{images[img]}" alt="" style="max-width:320px;border-radius:6px"> '
                    f'<a class="dl" download="{html.escape(img)}.png" href="{images[img]}">download this visual</a></div>')
-        add("LinkedIn", label, "plain", txt, f"{len(txt)} caractères", meta.get("day", ""), meta.get("time", ""), img)
+        add("LinkedIn", label, "plain", txt, f"{len(txt)} caractères", meta.get("day", ""), meta.get("time", ""), img, src=base)
         if meta.get("comment"):
             li += page.plain("First comment", md_to_plain(meta["comment"]))
             add("LinkedIn", "Premier commentaire", "plain", md_to_plain(meta["comment"]), "à coller juste après")

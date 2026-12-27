@@ -1,4 +1,4 @@
-# RUN.md · consignes d'exécution du BCWB (V7.6)
+# RUN.md · consignes d'exécution du BCWB (V7.7)
 
 Ce fichier dit à Claude comment exécuter une production du BCWB, qu'il soit lancé par une tâche planifiée, par le centre de contrôle ou par Lionel dans une conversation. `PROMPT.md` fait autorité sur tout le reste : la ligne éditoriale, le ton, les formats, la prudence.
 
@@ -17,11 +17,11 @@ Centre de contrôle BCWB : https://claude.ai/artifact/CELMUGqJ5ZgYYXU2kzEAVd
 
 ### Mode DAILY (tâche du lundi au jeudi, 19 h 47 Paris)
 
-Commande : « quotidien [date du jour] ». L'édition est datée du jour (Paris) et couvre les 24 heures qui précèdent l'exécution, 72 heures le lundi (depuis le vendredi soir). Dossier : `out/daily_<date>/`. The Daily part sur Substack le soir même, au créneau de 8 h à Sydney : calcule l'heure de Paris correspondante avec `zoneinfo` (22 h en hiver européen, 23 h ou minuit selon les périodes) et écris-la dans `livraison_fr.md` ; Lionel règle lui-même l'heure d'envoi. Le pack ne refait pas les éléments du matin déjà passés (post data et Note du lundi, carrousel et Note du mercredi : ils viennent du kit). Il contient l'édition, le post actu (du lundi au mercredi, programmé le lendemain à 12 h 30 Paris ; pas de post actu le jeudi) et, le jeudi, la version finale du post australien au créneau de 8 h à Sydney.
+Commande : « quotidien [date du jour] ». L'édition est datée du jour (Paris) et couvre les 24 heures qui précèdent l'exécution, 72 heures le lundi (depuis le vendredi soir). Dossier : `out/daily_<date>/`. Le contenu du pack et toutes les heures de publication suivent le calendrier de `PROMPT.md`, section 9, qui fait autorité (The Daily à 8 h Sydney, Note d'annonce, post d'annonce le lundi et le mercredi, post actu chaque soir, carrousel le mardi soir sauf si une étude le fournit, post australien final le jeudi). Calcule chaque heure de Paris avec `zoneinfo` à partir de l'heure de Sydney ; Lionel règle lui-même les envois.
 
-### Mode FLAGSHIP (tâche du vendredi)
+### Mode FLAGSHIP (tâche du vendredi, 19 h 17 Paris)
 
-Commande : « flagship [date du jour] », sur les 7 derniers jours. Dossier : `out/flagship_<date>/`. Le pack contient aussi le post d'accroche, la newsletter du samedi, la Note 3 et le post actu, chacun avec son visuel.
+Commande : « flagship [date du jour] », sur les 7 jours qui précèdent l'exécution. Dossier : `out/flagship_<date>/`. The Flagship part le samedi à 8 h Sydney (vendredi 22 h Paris en hiver européen). Le pack contient aussi le post d'accroche, le post actu, la Note 3 et la newsletter LinkedIn du dimanche matin à Sydney, chacun avec son visuel, aux heures de `PROMPT.md`, section 9.
 
 ### Mode ETUDES (tâche du lundi au vendredi, 3 h 40)
 
@@ -31,9 +31,9 @@ Commande : « flagship [date du jour] », sur les 7 derniers jours. Dossier : `o
 4. **Rappels, le lundi et le jeudi uniquement**, après la synchronisation. Calcule la prochaine date de production de Lab Notes : un mardi sur deux à partir du 10 novembre 2026 (10 nov., 24 nov., 8 déc., 22 déc., 5 janv., 19 janv.…), sans pause des fêtes. Si cette date tombe dans les 6 prochains jours et qu'aucun sujet `labnotes` n'est validé pour elle, envoie à Lionel avec SendUserMessage : « Rappel BCWB : aucune Lab Notes validée pour le [date]. Valide un sujet dans l'onglet Sujets du centre de contrôle. » Même règle pour le Deep Water Report : le dernier lundi du mois (le 14 décembre 2026 pour décembre), rappel s'il tombe dans les 10 prochains jours sans sujet `deepwater` validé.
 5. S'il n'y a rien à produire, rien à proposer et aucun rappel : termine en une phrase, sans rien envoyer.
 
-### Mode KIT (tâche du dimanche, 17 h 47)
+### Mode KIT (tâche du dimanche, 19 h 47 Paris)
 
-Commande : « kit » pour la semaine du lundi suivant (du lundi au dimanche). Dossier : `out/kit_<date du lundi>/`. Lis d'abord la collection `sujets` du centre : le carrousel du mercredi n'entre dans le kit que si aucune Lab Notes n'est validée pour le mardi de cette semaine et aucun Deep Water Report pour son lundi (`PROMPT.md`, section 9).
+Commande : « kit » pour la semaine du lundi suivant (du lundi au dimanche ; son post data et sa Note 1 se publient le soir même à Paris, lundi matin à Sydney, `PROMPT.md` section 9). Dossier : `out/kit_<date du lundi>/`. Lis d'abord la collection `sujets` du centre : le carrousel du mercredi n'entre dans le kit que si aucune Lab Notes n'est validée pour le mardi de cette semaine et aucun Deep Water Report pour son lundi (`PROMPT.md`, section 9).
 
 ### Mode A LA DEMANDE (lancé par le centre ou dans une conversation)
 
@@ -41,13 +41,15 @@ Le texte de la commande suit la consigne de la tâche. Commandes reconnues :
 
 - « kit [début] [fin] » : kit pour cette période. Dossier : `out/kit_<début>_<fin>/`, toujours avec les deux dates, même identiques.
 - « seul [type] [date] » : **un seul élément** du calendrier, lancé depuis le centre. Produis **uniquement** cet élément et son visuel : pas d'autre post, pas d'autre Note, pas de kit, pas d'édition. Dossier : `out/item_<date>_<type>/`. Types :
-  - `data` : le post data du lundi (`linkedin_post_lundi.md`) ;
-  - `carrousel` : le carrousel du mercredi et son post (`linkedin_post_carousel.md`, bloc `carousel` dans `visuals.json`) ;
-  - `australien` : le post australien du jeudi (`linkedin_post_jeudi.md`), version finale si le bulletin ABARES du jour est publié, sinon brouillon marqué « DRAFT » ;
+  Les dates des commandes « seul » et « visuel » sont celles du centre (jour de publication à Paris) ; les heures suivent `PROMPT.md`, section 9.
+  - `data` : le post data du lundi matin à Sydney (`linkedin_post_lundi.md`) ;
+  - `carrousel` : le carrousel du mercredi matin à Sydney et son post (`linkedin_post_carousel.md`, bloc `carousel` dans `visuals.json`) ;
+  - `australien` : le post australien du vendredi matin à Sydney, jeudi soir à Paris (`linkedin_post_jeudi.md`), version finale si le bulletin ABARES du jour est publié, sinon brouillon marqué « DRAFT » ;
   - `actu` : le post actu du jour (`linkedin_post_actu.md`, `PROMPT.md` section 9) ;
   - `note` : la Substack Note du jour (`notes.md`, une seule Note) ;
-  - `accroche` : le post d'accroche du vendredi (`linkedin_post_vendredi.md`), tiré du Flagship de ce vendredi (lis le pack `flagship_<date>` du centre ; s'il n'existe pas, écris-le à partir de la semaine écoulée) ;
-  - `newsletter` : The Week in Water du samedi (`linkedin_newsletter.md`), tirée du Flagship de la veille, lu dans le centre.
+  - `annonce` : le post d'annonce de The Daily du soir (`linkedin_post_annonce.md`), tiré du pack `daily_<date>` du centre ;
+  - `accroche` : le post d'accroche du Flagship, vendredi soir à Paris (`linkedin_post_vendredi.md`), tiré du Flagship de ce vendredi (lis le pack `flagship_<date>` du centre ; s'il n'existe pas, écris-le à partir de la semaine écoulée) ;
+  - `newsletter` : The Week in Water, samedi soir à Paris (`linkedin_newsletter.md`), tirée du Flagship de la veille, lu dans le centre.
   Chaque post a son visuel (`image:` dans l'en-tête, une carte dans `visuals.json`). `cours_fr.md` est une mini-leçon (`PROMPT.md`, section 13) ; `livraison_fr.md` tient en cinq lignes.
 - « visuel [type] [date] » : **refais seulement le visuel** de cet élément. Lis dans le centre la version la plus récente de l'élément (pack `item_<date>_<type>`, sinon le pack du jour `daily_<date>` ou `flagship_<date>`, sinon le kit qui couvre la date), **recopie son texte et son premier commentaire à l'identique**, et produis un nouveau visuel (autre angle ou autre chiffre du même texte, toujours sourcé). Dossier : `out/item_<date>_<type>-visuel/`. Mêmes fichiers que « seul », texte inchangé.
 - « labnotes [sujet] » ou « deepwater [thème] » : étude sur ce sujet, datée d'aujourd'hui.
