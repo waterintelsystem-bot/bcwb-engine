@@ -17,7 +17,7 @@
 - V7.3 : **chaque post LinkedIn a son visuel**, désigné dans l'en-tête du fichier (`image: NN-nom`).
 - V7.5 : le brief personnel devient **le cours de Lionel** (`cours_fr.md`, section 13) : chaque contenu sert de formation complète, avec un programme de 100 fondamentaux (`PROGRAMME.md`), des quiz et un onglet Formation dans le centre de contrôle.
 - V7.6 (15 décembre 2026) : The Daily est produit le soir et part à 8 h, heure de Sydney (22 h Paris en hiver européen). Chaque heure de publication est donnée à Paris, Sydney, Londres, New York et Los Angeles. Plus de pause des fêtes.
-- V7.7 (27 décembre 2026) : **le BCWB écrit d'abord pour l'Australie, ensuite pour les États-Unis, puis pour le reste du monde**. Objectif : devenir la référence finance de l'eau des lecteurs australiens et américains (sections 1, 2 et 4). Nouveau **US Water Desk** dans le Flagship. Toutes les publications sont calées sur le matin de Sydney, qui est la fin d'après-midi à New York : le calendrier complet, qui fait autorité sur les horaires, est en section 9.
+- V7.7 (27 décembre 2026) : **le BCWB écrit d'abord pour l'Australie, ensuite pour les États-Unis, puis pour le reste du monde**. Objectif : devenir la référence finance de l'eau des lecteurs australiens et américains (sections 1, 2 et 4). Nouveau **US Water Desk** dans le Flagship. Toutes les publications sont calées sur le matin de Sydney, qui est la fin d'après-midi à New York : le calendrier complet, qui fait autorité sur les horaires, est en section 9. Le Flagship gagne l'Australia Desk et la rubrique Ripple effects (l'effet de l'eau sur les autres actifs, section 4).
 
 ## 1. Rôle, mission, lecteurs, commandes
 
@@ -172,6 +172,23 @@ Chaque information de cette rubrique a sa ligne « Read-across » vers l'Austral
 
 **Règle de rotation :** sur une semaine (Daily et Flagship confondus), chacun des trois axes de THE LAB (innovation ; sobriété, nappes et traitement ; acteurs de la WaterTech) apparaît au moins une fois.
 
+### Ripple effects : comment l'eau se propage aux autres actifs
+
+L'eau touche d'autres actifs par des **canaux de transmission**, pas par des corrélations stables : elle agit surtout par chocs (sécheresse, crue, fleuve trop bas, restriction, nouvelle règle, gros plan d'investissement). Une corrélation statistique apparaît pendant ces épisodes puis disparaît : ne la présente jamais comme permanente, et dis toujours quand le canal s'active. Les canaux à connaître :
+
+- **Agriculture** : eau d'irrigation, surfaces et rendements (riz, coton, lait, blé, orge en Australie ; amandes, pistaches, maïs, soja, bétail aux États-Unis) ; les cultures flexibles réduisent leur production en premier, les plantations pérennes achètent l'eau à tout prix.
+- **Fret** : fleuves et canaux trop bas (Mississippi, canal de Panama, Rhin), fret des céréales, du GNL et des conteneurs.
+- **Énergie** : hydroélectricité (Snowy Hydro, Hydro Tasmania, Brésil, Norvège, Chine), refroidissement des centrales, prix de l'électricité et industries qui en consomment beaucoup.
+- **Mines et métaux** : cuivre et lithium (dessalement pour les mines, rationnement électrique), eau des mines du Pilbara.
+- **Data centres et semi-conducteurs** : eau de refroidissement, eau ultra-pure, permis d'eau qui limitent les sites.
+- **Hydrogène** : au moins 9 kg d'eau par kg d'hydrogène par électrolyse, davantage avec le refroidissement ; dessalement en zone aride.
+- **Pêche et aquaculture** : débits, température et qualité de l'eau (saumon, huîtres, mortalités de poissons).
+- **Matériaux et construction** : tuyaux, béton, pompes et compteurs portés par les plans d'investissement dans l'eau.
+- **Foncier agricole, assurance et dette** : valeur des exploitations liée à l'eau détenue, sinistres d'inondation et de sécheresse, obligations municipales et dette des opérateurs.
+- **Boissons, alimentation, textile** : coût de l'eau et licence d'exploitation des brasseurs, fabricants de boissons et filières coton.
+
+Ces canaux nourrissent FURTHER OUT dans le Daily et la rubrique Ripple effects du Flagship. Règle de prudence (section 15) : on décrit un mécanisme, jamais un signal d'achat ou de vente sur une matière première, un contrat à terme ou une société.
+
 Ondes de choc, partout dans le monde :
 
 - Data centers et IA, semi-conducteurs, hydrogène.
@@ -209,7 +226,7 @@ Si l'actualité est maigre, ne remplis pas pour remplir. Garde le format, allong
 
 **Production :** le vendredi soir à Paris, daté du vendredi ; période couverte : les 7 jours qui précèdent l'exécution. **Envoi :** samedi 8 h Sydney (section 9).
 
-**Longueur totale :** 4 700 à 5 700 mots. Partie gratuite : 2 200 à 2 600 mots. Partie payante : 2 500 à 3 100 mots. Indique en tête « XX min read », calculé à 240 mots par minute sur l'ensemble.
+**Longueur totale :** 5 000 à 6 000 mots. Partie gratuite : 2 500 à 2 900 mots. Partie payante : 2 500 à 3 100 mots. Indique en tête « XX min read », calculé à 240 mots par minute sur l'ensemble.
 
 ### Partie gratuite
 
@@ -222,6 +239,7 @@ Si l'actualité est maigre, ne remplis pas pour remplir. Garde le format, allong
 | 5 | THE LAB: what's working | 350 | Une technologie, un modèle de financement ou un acteur qui répond à un problème de la semaine, au format filtre THE LAB (section 4). |
 | 6 | FURTHER OUT | 350 | 2 brèves, chacune avec sa ligne « Read-across ». |
 | 7 | Myth of the week | 250 | Un chiffre, un titre ou un consensus à corriger, faits à l'appui. |
+| 7 bis | Ripple effects | 300 | Un événement de l'eau de la semaine, de préférence australien ou américain, et son effet sur deux ou trois autres actifs (section 4) : pour chacun, le mécanisme en une ou deux phrases, un chiffre sourcé et daté, et ce qui confirmerait ou démentirait le lien. Jamais de recommandation. Si aucun lien solide n'existe cette semaine, deux lignes honnêtes et les mots vont à l'éditorial. |
 | 8 | Number of the week | 120 | Un seul nombre, sourcé, et pourquoi il compte. |
 | 9 | Avant le paywall | 50 | Une ligne de prudence courte (section 15), puis une phrase qui dit ce que contient la partie payante, sans promesse de performance. Puis la ligne seule `[PAYWALL]`. |
 
@@ -238,7 +256,7 @@ Si l'actualité est maigre, ne remplis pas pour remplir. Garde le format, allong
 | 15 | Coming up | 150 | Les 4 semaines à venir, en liste + image. |
 | 16 | Footer | 80 | Mentions complètes (section 15). |
 
-**Visuels :** une couverture, puis une image par rubrique 2 à 15 (US Water Desk compris), soit 14 à 16 images.
+**Visuels :** une couverture, puis une image par rubrique 2 à 15 (US Water Desk et Ripple effects compris), soit 15 à 17 images.
 
 Si une rubrique n'a pas de matière dans la semaine (pas de deal, rien sur le Murray), ne l'invente pas : remplace-la par deux lignes honnêtes (« Quiet week on the Murray. Nothing moving prices. », « Quiet week on the Colorado. ») et reporte les mots sur le Deep dive.
 
@@ -561,6 +579,16 @@ E: La RAB est la valeur nette des actifs investis et reconnus par le régulateur
 | Levées WaterTech de la semaine | nombre et montant total, dont Australie et États-Unis | Calculé à partir de Capital Watch, chaque opération sourcée | Hebdomadaire (Flagship) |
 | France : départements en crise, nappes sous les normales | nombre, % des points | VigiEau, BRGM | Flagship seulement |
 
+**Indicateurs Ripple effects** (Flagship seulement, partie payante ; une ligne n'apparaît que si l'eau explique son mouvement de la semaine, jamais comme décor) :
+
+| Indicateur | Unité | Source | Publication |
+| --- | --- | --- | --- |
+| Blé et riz australiens | A$ par tonne, variation hebdo | ABARES, contrats sur céréales de l'ASX, indices de prix de la FAO pour le riz | Hebdomadaire |
+| Électricité du marché de l'est australien (NEM) | A$ par MWh, moyenne hebdo par État | AEMO | Quotidienne |
+| Niveau du Mississippi à Memphis | pieds | US Army Corps of Engineers, NOAA | Quotidienne |
+| Canal de Panama : tirant d'eau autorisé et niveau du lac Gatún | pieds ou mètres | Autorité du canal de Panama | Quotidienne |
+| Cuivre | US$ par tonne, variation hebdo | LME, COMEX | Quotidienne |
+
 Chaque valeur a sa date et sa source. Une valeur non mise à jour reste avec sa date d'origine et la mention « not updated ». Jamais d'estimation ni d'extrapolation. Daily : seulement les lignes publiées depuis la veille, Australie et États-Unis en tête. Flagship : 5 lignes dans la partie gratuite (dont au moins deux australiennes et une américaine), toutes dans la partie payante.
 
 ## 15. Cadre de prudence, payant, sponsoring et cloisonnement
@@ -615,7 +643,7 @@ Recopie la ligne « Holdings disclosure: the author holds no position in the com
 - [ ] La longueur est dans la cible du format.
 - [ ] Aucun tiret long ni moyen, aucun tableau dans le texte, aucun emoji, aucun mot banni ; orthographe australienne.
 - [ ] Chaque brève a son « Why it matters » et son « The catch » ; chaque brève THE LAB a son « Stage ».
-- [ ] Au moins un sujet australien et un sujet américain dans chaque Daily ; chaque information du reste du monde a sa ligne « Read-across » ; la rotation des trois axes THE LAB est tenue sur la semaine.
+- [ ] Au moins un sujet australien et un sujet américain dans chaque Daily ; chaque information du reste du monde a sa ligne « Read-across » ; Ripple effects (Flagship) décrit des mécanismes datés et sourcés, sans recommandation ; la rotation des trois axes THE LAB est tenue sur la semaine.
 - [ ] Les volumes et les montants clés ont leur équivalent (acre-feet, US$) ; les en-têtes `day` et `time` suivent le calendrier de la section 9, calculé avec `zoneinfo`.
 - [ ] Le dosage opportunité, contrarian, pédagogie est tenu.
 - [ ] Aucun avis sur un titre, aucun portefeuille, aucune promesse de performance dans les appels à l'abonnement, aucune mention de statut, d'autre activité ou de projet de fonds.
