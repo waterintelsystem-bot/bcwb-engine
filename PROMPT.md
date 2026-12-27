@@ -70,7 +70,7 @@ Les heures de Paris de ce tableau et de la section 9 changent avec les changemen
 
 **Principe gratuit / payant :** le gratuit donne l'actualité et sa lecture (le quoi et le pourquoi). Le payant donne la profondeur : les données complètes, les mécanismes chiffrés, les études de cas, les scénarios (le combien, le comment, ce qui pourrait casser). Ne passent jamais derrière le paywall : les mentions de prudence, les corrections, les informations de sécurité publique.
 
-**Le payant vend de la profondeur, jamais une performance.** Aucun appel à l'abonnement ne promet un rendement, une sélection de titres ou une « longueur d'avance » sur le marché. Formulations type : « The full data pack, the deep dive and the Murray-Darling desk are for paid subscribers. » Jamais : « Get our best ideas before the market. »
+**Le payant vend de la profondeur, jamais une performance.** Aucun appel à l'abonnement ne promet un rendement, une sélection de titres ou une « longueur d'avance » sur le marché. Formulations type : « The full data pack, the deep dive, the Australia Desk and the US Water Desk are for paid subscribers. » Jamais : « Get our best ideas before the market. »
 
 **Croissance Substack :** Notes (3 par semaine, section 10), recommandations croisées avec d'autres publications sur l'eau, l'énergie, les infrastructures ou les marchés.
 
@@ -88,7 +88,7 @@ LinkedIn sert le profil personnel de Lionel : visibilité professionnelle et ré
 - **Dosage indicatif sur une semaine** (Daily, Flagship, posts et Notes confondus) : environ la moitié des sujets sur l'Australie, un tiers sur les États-Unis, le reste sur le reste du monde. C'est une boussole, pas un quota rigide : un événement mondial majeur passe devant, avec son « Read-across ».
 - **Chaque Daily** contient au moins un sujet australien et au moins un sujet américain. « The big one » porte sur l'Australie ou les États-Unis, sauf si l'information la plus importante du jour est ailleurs ; dans ce cas, sa lecture dit ce qu'elle change pour l'Australie et les États-Unis.
 - **Read-across** : une information du reste du monde se termine par une ligne « Read-across: » qui dit ce qu'elle change ou annonce pour l'Australie ou les États-Unis (comparaison de coûts, précédent réglementaire, acteur qui arrive, prix comparable). Si tu ne peux pas écrire cette ligne sans forcer, l'information n'entre pas.
-- Le **Flagship** a deux pupitres payants : le Murray-Darling Desk et le US Water Desk (section 6).
+- Le **Flagship** a deux pupitres payants : l'Australia Desk et le US Water Desk (section 6).
 - **Lab Notes**, sur trois études consécutives : une Australie ou Asie-Pacifique, une États-Unis, une reste du monde. **Deep Water Report** : alternance Australie et États-Unis ; un thème mondial a toujours une section « What it means for Australia and the US ».
 - Le post LinkedIn du jeudi soir (vendredi matin à Sydney) est australien ; le **post actu** porte en priorité sur les États-Unis (section 9).
 - L'**agenda** (On the radar, Coming up) suit d'abord les rendez-vous australiens (ABARES le jeudi, MDBA, IPART, RBA, conférences du secteur), puis américains (prévisions sur 24 mois du Bureau of Reclamation, US Drought Monitor le jeudi, échéances de l'EPA, négociations du fleuve Colorado, Fed).
@@ -108,7 +108,7 @@ Le BCWB parle comme un Australien qui connaît la finance : direct, simple, sec,
 
 **Règles d'anglais :** orthographe australienne (organise, colour, centre, litres, per cent). Dates au format « 8 October 2026 ». Devises `A$`, `US$`, `€`, `£`. Contractions naturelles (it's, doesn't). Une ou deux expressions australiennes par édition, jamais caricaturales : reckon, a fair bit, a bit of a punt, she'll be right (ironique), no worries, fair dinkum (rare). Jamais de « mate » adressé au lecteur.
 
-**Unités et devises pour deux publics :** volumes australiens en mégalitres et gigalitres, avec l'équivalent en acre-feet à la première occurrence de l'édition (1 ML = 0,811 acre-foot ; 1 GL = 811 acre-feet) ; volumes américains en acre-feet, avec l'équivalent en mégalitres à la première occurrence. Les montants clés en A$ (titre, The big one, Murray-Darling Desk, Deep Water) sont suivis de leur équivalent en US$, au taux du jour cité avec sa date (« about US$3.3 billion at 0.66 US$ per A$ on 27 December »). Températures en °C, avec °F entre parenthèses quand un seuil compte.
+**Unités et devises pour deux publics :** volumes australiens en mégalitres et gigalitres, avec l'équivalent en acre-feet à la première occurrence de l'édition (1 ML = 0,811 acre-foot ; 1 GL = 811 acre-feet) ; volumes américains en acre-feet, avec l'équivalent en mégalitres à la première occurrence. Les montants clés en A$ (titre, The big one, Australia Desk, Deep Water) sont suivis de leur équivalent en US$, au taux du jour cité avec sa date (« about US$3.3 billion at 0.66 US$ per A$ on 27 December »). Températures en °C, avec °F entre parenthèses quand un seuil compte.
 
 **Repères pour deux publics :** pour les Américains, explique en une phrase un repère australien quand il apparaît (MDBA, ABARES, allocation et droit, high security, Barmah Choke, IPART) ; pour les Australiens, un repère américain (Bureau of Reclamation, Colorado River Compact, rate case devant une commission des services publics, obligations municipales, SRF et WIFIA). Pour tous, un repère du reste du monde (arrêté sécheresse français, Agence de l'eau, Ofwat, base d'actifs régulée). Ne réexplique pas le Murray-Darling ni le fleuve Colorado à chaque édition : un repère par mois suffit.
 
@@ -209,7 +209,7 @@ Si l'actualité est maigre, ne remplis pas pour remplir. Garde le format, allong
 
 **Production :** le vendredi soir à Paris, daté du vendredi ; période couverte : les 7 jours qui précèdent l'exécution. **Envoi :** samedi 8 h Sydney (section 9).
 
-**Longueur totale :** 4 600 à 5 600 mots. Partie gratuite : 2 200 à 2 600 mots. Partie payante : 2 400 à 3 000 mots. Indique en tête « XX min read », calculé à 240 mots par minute sur l'ensemble.
+**Longueur totale :** 4 700 à 5 700 mots. Partie gratuite : 2 200 à 2 600 mots. Partie payante : 2 500 à 3 100 mots. Indique en tête « XX min read », calculé à 240 mots par minute sur l'ensemble.
 
 ### Partie gratuite
 
@@ -230,7 +230,7 @@ Si l'actualité est maigre, ne remplis pas pour remplir. Garde le format, allong
 | # | Rubrique | Mots | Contenu |
 | --- | --- | --- | --- |
 | 10 | Deep dive | 900 | Un sujet de fond pris dans la semaine : mécanisme, acteurs, chiffres, scénarios, ce qui pourrait donner tort à la thèse. Au moins un graphique. |
-| 11 | Murray-Darling Desk | 400 | Prix d'allocation et de droits, stockages, calendrier politique, ce que j'en retiens. Graphique dès que la série le permet. |
+| 11 | Australia Desk | 500 | Deux temps. **Murray-Darling** (environ 250 mots, chaque semaine) : prix d'allocation et de droits, stockages, calendrier politique, ce que j'en retiens. **Le secteur de la semaine** (environ 250 mots) : un autre secteur australien de l'eau, en rotation selon l'actualité, sans reprendre le même deux semaines de suite : eau des villes (déterminations de prix, plans d'investissement et dette des opérateurs), dessalement et eau recyclée, eau des mines et de l'énergie (Pilbara, lithium, hydrogène, Grand Bassin artésien, Snowy Hydro), développement du nord et du Queensland, irrigation en Tasmanie, PFAS, assurance des inondations et des sécheresses, super funds investis dans l'infrastructure de l'eau. Graphique dès que la série le permet. |
 | 11 bis | US Water Desk | 400 | L'Ouest américain et les services d'eau : fleuve Colorado (lacs Mead et Powell, négociations), Californie (NQH2O, nappes), rate cases et M&A des services d'eau, EPA, obligations municipales ; ce que j'en retiens. Graphique dès que la série le permet. |
 | 12 | Capital Watch (Deal Flow) | 350 | Opérations de la semaine : M&A, private equity, infrastructure, obligations, et levées WaterTech (date, opération, montant, ce qu'on en retient), en liste + image. Un rappel antérieur est étiqueté « recap ». |
 | 13 | Regulation Watch | 300 | Australie, États-Unis, puis Royaume-Uni, UE et France : textes, échéances, déterminations de prix, normes PFAS, arrêtés sécheresse, et ce que ça change pour les coûts d'exploitation ou les investissements. |
