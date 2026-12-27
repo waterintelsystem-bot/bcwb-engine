@@ -46,7 +46,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 TARGET_WORDS = {  # Substack body, whole piece
     "daily": (1800, 2000),
-    "flagship": (4200, 5200),
+    "flagship": (5000, 6000),
     "labnotes": (1800, 2500),
     "deepwater": (5000, 8000),
 }
