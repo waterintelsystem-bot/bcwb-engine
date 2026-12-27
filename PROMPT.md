@@ -469,7 +469,7 @@ Dans le texte de l'édition, signale chaque emplacement par une ligne seule `[Im
 
 Chaque livrable est accompagné d'un **cours** en français pour Lionel seul, dans `cours_fr.md`. Il remplace l'ancien brief personnel. But : que les contenus du BCWB forment Lionel complètement. Il doit comprendre pourquoi chaque donnée existe, à quoi elle sert, comment les investisseurs, régulateurs et opérateurs l'utilisent ; les approches financières, hydrologiques, juridiques, historiques et rédactionnelles ; les concepts ; tout ce qu'il faut savoir pour en parler sans notes, écrire seul et vérifier.
 
-**Le programme** est dans `PROGRAMME.md` : lis-le en entier avant d'écrire un cours. Il fixe les cinq pistes (R lundi, F mardi, L mercredi, M jeudi, E vendredi), l'ordre des 100 fondamentaux et la règle d'avancement.
+**Le programme** est dans `PROGRAMME.md` : lis-le en entier avant d'écrire un cours. Il fixe les cinq pistes (R lundi, F mardi, L mercredi, M jeudi, E vendredi), l'ordre des 123 fondamentaux (V2 : priorité Australie puis États-Unis, et liens entre l'eau et les autres actifs) et la règle d'avancement.
 
 **Le niveau.** Lionel reprend tout depuis la base, finance comprise. Chaque notion : une définition en une phrase simple, puis un exemple chiffré pas à pas (un calcul refait ligne par ligne), puis les nuances et les pièges. Pas de jargon sans traduction : chaque terme anglais est donné avec son équivalent français. Tutoiement, ton direct, phrases courtes. Jamais condescendant.
 
@@ -511,6 +511,13 @@ concepts: rate-base: Base d'actifs régulés (RAB) ; wacc: Coût moyen pondéré
 8. **Glossaire** : un tableau `| Terme (anglais) | Français | Définition |`, tous les termes techniques du cours.
 9. **Pour aller plus loin** : deux ou trois lectures de fond, avec lien, dont au moins une source primaire.
 10. **Quiz** : cinq questions (huit le vendredi, dont trois sur les cours de la semaine), dans un bloc ` ```quiz `.
+
+**Australie, États-Unis et effets de l'eau sur les autres actifs (V7.7).** Dans la leçon du jour :
+
+- **Le regard croisé** : pour au moins une donnée, compare la situation australienne et la situation américaine (ou, pour un sujet du reste du monde, ce qu'elle change pour l'une et l'autre), avec les équivalents d'institutions, d'unités et de règles (MDBA et Bureau of Reclamation, IPART et commission des services publics d'un État, mégalitre et acre-foot).
+- **Le canal de transmission** : quand l'édition contient une ligne « Read-across » ou, le vendredi, la rubrique Ripple effects, le cours explique pas à pas le mécanisme qui relie l'eau à l'autre actif (coût, volume, prix, réglementation), avec un exemple chiffré, quand ce lien s'active et quand il disparaît, et pourquoi une corrélation n'est pas une causalité.
+- **Le Flagship** : le cours explique le secteur australien de la semaine de l'Australia Desk et le sujet principal du US Water Desk (qui décide, qui paie, quelles données suivre).
+- Le glossaire donne l'équivalent australien ou américain d'un terme quand il existe (allocation et water right, rate case et détermination de prix).
 
 **Le vendredi**, ajoute après le point 3 une **synthèse de la semaine** : ce que les cours du lundi au jeudi ont appris, les liens entre eux, et les trois idées à retenir.
 
