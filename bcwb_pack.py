@@ -41,7 +41,7 @@ import subprocess
 import sys
 import zipfile
 
-VERSION = "7.7"
+VERSION = "7.8"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 TARGET_WORDS = {  # Substack body, whole piece
@@ -49,7 +49,12 @@ TARGET_WORDS = {  # Substack body, whole piece
     "flagship": (5000, 6000),
     "labnotes": (1800, 2500),
     "deepwater": (5000, 8000),
+    "companyfile": (6000, 8000),
 }
+FREE_WORDS = {"companyfile": (500, 800)}  # free preview above [PAYWALL]
+FACTS_MIN = 30  # rows in the annex Facts register of a Water Company File
+VALUATION_EN = ["looks cheap", "is cheap", "too cheap", "expensive stock", "at a discount", "upside potential",
+                "fair value of", "target price", "rerating", "re-rating", "mispriced", "bargain"]
 LINKEDIN_POST_CHARS = (800, 1300)
 CAROUSEL_POST_CHARS = (500, 800)
 LINKEDIN_NEWSLETTER_WORDS = (900, 1200)
@@ -197,9 +202,9 @@ def md_to_html(md, images=None):
 
 
 # ---------------------------------------------------------------- course (cours_fr.md)
-COURSE_WORDS = {"daily": (4500, 6500), "flagship": (4500, 6500), "labnotes": (4500, 6500),
+COURSE_WORDS = {"daily": (4500, 6500), "flagship": (4500, 6500), "labnotes": (4500, 6500), "companyfile": (4500, 6500),
                 "deepwater": (4500, 6500), "item": (400, 1200), "cours": (3000, 5500), "kit": (600, 6000)}
-QUIZ_MIN = {"daily": 5, "flagship": 8, "labnotes": 5, "deepwater": 5, "item": 3, "cours": 5, "kit": 2}
+QUIZ_MIN = {"daily": 5, "flagship": 8, "labnotes": 5, "companyfile": 5, "deepwater": 5, "item": 3, "cours": 5, "kit": 2}
 FUND_RE = re.compile(r"^[RFLME]\d{2}$")
 
 
@@ -454,6 +459,84 @@ def sydney_to_paris(date_str, plus_days, hm):
         return "", ""
 
 
+def check_company_file(rep, parts):
+    """Water Company File: free preview length, disclosure block, labels, no valuation judgement (PROMPT 8 bis)."""
+    free = parts[0]
+    paid = parts[1] if len(parts) > 1 else ""
+    check_range(rep, "substack.md (free preview)", word_count(free), FREE_WORDS["companyfile"], "words")
+    low = paid.lower()
+    for need, label in (("independence:", "Independence"), ("received no payment", "no-payment statement"),
+                        ("engagement:", "Engagement"), ("general information:", "General information"),
+                        ("method:", "Method")):
+        if need not in low:
+            rep.error("substack.md", f"disclosure block incomplete: '{label}' missing from the paid part")
+    if not any(x in low for x in ("did not respond by", "replied in writing", "did not contact the company")):
+        rep.error("substack.md", "Company engagement: none of the three engagement sentences found")
+    n_rep = len(re.findall(r"\(reported\b", low))
+    if n_rep < 10:
+        rep.warn("substack.md", f"only {n_rep} '(reported, ...)' labels in the paid part: label every figure")
+    for h in ("why this company, why now", "the file in brief", "the market", "valuation context",
+              "opportunities and risks", "what it means for australia and the us", "company engagement"):
+        if h not in (free + paid).lower():
+            rep.warn("substack.md", f"section '{h}' not found (PROMPT.md 8 bis)")
+    for v in VALUATION_EN:
+        if v in low:
+            rep.warn("substack.md", f"compliance: '{v}' reads as a valuation judgement")
+
+
+def build_annex(rep, src, dst):
+    """annex.json -> Excel workbook; returns the path, or None."""
+    if not os.path.exists(src):
+        rep.error("annex.json", "missing: a Water Company File ships a data annex")
+        return None
+    try:
+        with open(src, encoding="utf-8") as fh:
+            spec = json.load(fh)
+    except ValueError as e:
+        rep.error("annex.json", f"invalid JSON: {e}")
+        return None
+    tabs = spec.get("tabs") or []
+    names = [str(t.get("name", "")) for t in tabs]
+    if "Facts register" not in names:
+        rep.error("annex.json", "no 'Facts register' tab")
+    else:
+        rows = tabs[names.index("Facts register")].get("rows") or []
+        head = [str(c).strip().lower() for c in (rows[0] if rows else [])]
+        if head[:7] != ["claim", "value", "unit", "label", "source", "url", "as at"]:
+            rep.warn("annex.json", "Facts register header should be Claim, Value, Unit, Label, Source, URL, As at")
+        if len(rows) - 1 < FACTS_MIN:
+            rep.warn("annex.json", f"Facts register has {max(0, len(rows) - 1)} rows, expected at least {FACTS_MIN}")
+        bad = [r for r in rows[1:] if len(r) > 3 and str(r[3]).strip().lower() not in ("reported", "bcwb estimate", "inferred")]
+        if bad:
+            rep.warn("annex.json", f"{len(bad)} Facts register rows without a Reported / BCWB estimate / Inferred label")
+    if "README" not in names:
+        rep.warn("annex.json", "no 'README' tab")
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Font, PatternFill
+    except ImportError:
+        rep.warn("annex.json", "openpyxl not installed (pip install -r requirements.txt): annex not built")
+        return None
+    wb = Workbook()
+    wb.remove(wb.active)
+    for t in tabs:
+        ws = wb.create_sheet(str(t.get("name", "Sheet"))[:31])
+        for r in t.get("rows") or []:
+            ws.append([("'" + c if isinstance(c, str) and c[:1] in "=+-@" else c) for c in r])
+        if ws.max_row > 1 and t.get("name") != "README":
+            for c in ws[1]:
+                c.font = Font(bold=True, color="FFFFFF")
+                c.fill = PatternFill("solid", fgColor="0B2545")
+            ws.freeze_panes = "A2"
+        for col in ws.columns:
+            width = max((len(str(c.value)) for c in col if c.value is not None), default=8)
+            ws.column_dimensions[col[0].column_letter].width = min(60, max(10, width + 2))
+    wb.properties.title = spec.get("title", "BCWB data annex")
+    wb.properties.creator = "Blue Contrarian Water Brief"
+    wb.save(dst)
+    return dst
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("edition_dir")
@@ -463,7 +546,7 @@ def main():
 
     d = os.path.abspath(a.edition_dir)
     name = os.path.basename(d.rstrip("/"))
-    m = re.match(r"^(daily|flagship|labnotes|deepwater|kit|item|cours)_(\d{4}-\d{2}-\d{2})(?:_(\d{4}-\d{2}-\d{2}))?(?:_([a-z-]+))?$", name)
+    m = re.match(r"^(daily|flagship|labnotes|deepwater|companyfile|questions|kit|item|cours)_(\d{4}-\d{2}-\d{2})(?:_(\d{4}-\d{2}-\d{2}))?(?:_([a-z-]+))?$", name)
     if not m:
         sys.exit(f"Folder name must be <format>_<YYYY-MM-DD> (kit: kit_<start>_<end>, item: item_<date>_<type>, "
                  f"cours: cours_<date>_<id>), got {name}")
@@ -497,7 +580,7 @@ def main():
                             vis_dir], capture_output=True, text=True)
         if r.returncode not in (0, 2):
             rep.error("visuals", "bcwb_visuals.py failed: " + (r.stderr.strip().splitlines() or ["?"])[-1])
-    elif not os.path.exists(p("visuals.json")) and fmt != "cours":
+    elif not os.path.exists(p("visuals.json")) and fmt not in ("cours", "questions"):
         rep.warn("visuals", "no visuals.json in the edition folder")
     vroot = next(iter(glob.glob(os.path.join(vis_dir, f"*_{date}"))), None)
     if vroot:
@@ -544,7 +627,7 @@ def main():
             if images and mk.strip() not in images:
                 rep.warn("substack.md", f"[Image : {mk.strip()}] has no matching visual")
         parts = re.split(r"(?m)^\s*\[PAYWALL\]\s*$", body)
-        if fmt in ("flagship", "labnotes") and len(parts) < 2:
+        if fmt in ("flagship", "labnotes", "companyfile") and len(parts) < 2:
             rep.error("substack.md", "no [PAYWALL] line: the paid part cannot be separated")
         if len(parts) > 2:
             rep.error("substack.md", "more than one [PAYWALL] line")
@@ -553,6 +636,8 @@ def main():
             rep.warn("substack.md", "short disclaimer missing just above [PAYWALL]")
         if "holdings disclosure" not in body.lower():
             rep.warn("substack.md", "Holdings disclosure line missing from the footer")
+        if fmt == "companyfile":
+            check_company_file(rep, parts)
         body_html = page.plain("Title", meta.get("title", ""))
         body_html += page.plain("Subtitle (email preview)", meta.get("subtitle", ""))
         center["title"] = meta.get("title", "")
@@ -574,8 +659,49 @@ def main():
         page.section("substack", "Substack", "Paste the title and subtitle into their fields, then the body. "
                      "Orange boxes mark where each image goes: delete the marker line and insert the image.",
                      body_html)
-    elif fmt not in ("kit", "item", "cours"):
+    elif fmt not in ("kit", "item", "cours", "questions"):
         rep.error("substack.md", "missing")
+
+    # 2 bis. Water Company File: data annex (Excel) and the fact-checker's log
+    if fmt == "companyfile":
+        annex = build_annex(rep, p("annex.json"), p(f"{name}_annex.xlsx"))
+        if annex:
+            center["annex_file"] = os.path.basename(annex)
+            page.section("annex", "Data annex (paid)", "Attach this Excel file to the paid part of the post "
+                         "(Substack file attachment).", f'<div class="piece"><a class="dl" download="{os.path.basename(annex)}" '
+                         f'href="{data_uri(annex, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")}">'
+                         f'Download the data annex (.xlsx)</a></div>')
+        if os.path.exists(p("verification_fr.md")):
+            vtxt = read(p("verification_fr.md"))
+            reds = [ln.strip() for ln in vtxt.splitlines()
+                    if re.match(r"^\s*[-*]?\s*ROUGE\b(?!\s+(corrig|retir))", ln, re.I)]
+            if reds:
+                rep.error("verification_fr.md", f"{len(reds)} ROUGE line(s) not fixed: fix or remove the claim, then mark it 'ROUGE corrigé' or 'ROUGE retiré'")
+            counts = {k: len(re.findall(r"(?m)^\s*[-*]?\s*" + k + r"\b", vtxt)) for k in ("VERT", "ORANGE", "ROUGE")}
+            stats.append(f"Vérification : {counts['VERT']} vert, {counts['ORANGE']} orange, {counts['ROUGE']} rouge (corrigés ou retirés)")
+            _, vbody = front_matter(vtxt)
+            page.section("verification", "Vérification", "Journal du vérificateur indépendant et du contrôle conformité. Pour toi seul.",
+                         page.rich("Vérification", md_to_html(vbody)))
+            add("Pour toi (non publié)", "Vérification", "rich", vbody)
+        else:
+            rep.error("verification_fr.md", "missing: a Water Company File needs the independent fact-check log")
+
+    # 2 ter. Questions pack: the e-mail Lionel sends to the company
+    if fmt == "questions":
+        if os.path.exists(p("questions_en.md")):
+            meta, body = front_matter(read(p("questions_en.md")))
+            for need in ("to", "subject", "deadline"):
+                if not meta.get(need):
+                    rep.error("questions_en.md", f"missing {need} in front matter")
+            nq = len(re.findall(r"(?m)^\s*\d+[.)]\s+\S", body))
+            stats.append(f"Questions : {nq} questions, réponse demandée avant le {meta.get('deadline', '?')}")
+            head = "\n".join(f"{k}: {meta.get(k, '')}" for k in ("to", "subject", "deadline"))
+            page.section("questions", "Questions à la société", "E-mail à envoyer par toi, depuis ta messagerie. Rien n'a été envoyé.",
+                         page.plain("To · Subject · Deadline", head) + page.plain("Subject", meta.get("subject", ""))
+                         + page.plain("Body", md_to_plain(body)))
+            add("Pour toi (non publié)", "Questions à envoyer", "plain", head + "\n\n" + md_to_plain(body))
+        else:
+            rep.error("questions_en.md", "missing")
 
     if os.path.exists(p("substack_teaser.md")):
         meta, body = front_matter(read(p("substack_teaser.md")))
@@ -711,7 +837,7 @@ def main():
         page.section("brief", "Brief personnel", "Pour toi seul, non publié.",
                      page.rich("Brief personnel", md_to_html(body)))
         add("Pour toi (non publié)", "Brief personnel", "rich", body)
-    else:
+    elif fmt != "questions":
         rep.warn("cours_fr.md", "missing")
     if os.path.exists(p("livraison_fr.md")):
         _, body = front_matter(read(p("livraison_fr.md")))
@@ -735,7 +861,8 @@ def main():
     page.nav.insert(0, page.nav.pop())
 
     labels = {"daily": "The Daily", "flagship": "The Flagship", "labnotes": "Lab Notes",
-              "deepwater": "Deep Water Report", "kit": "Kit de posts", "item": "Élément seul",
+              "deepwater": "Deep Water Report", "companyfile": "The Water Company File",
+              "questions": "Questions à la société", "kit": "Kit de posts", "item": "Élément seul",
               "cours": "Cours"}
     dlabel = dt.date.fromisoformat(date).strftime("%d/%m/%Y")
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'

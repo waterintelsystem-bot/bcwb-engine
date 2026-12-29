@@ -67,6 +67,7 @@ FORMAT_LABELS = {
     "flagship": "The Flagship",
     "labnotes": "Lab Notes",
     "deepwater": "Deep Water Report",
+    "companyfile": "The Water Company File",
     "linkedin": "The Week in Water",
     "kit": "Kit de posts",
     "item": "Element",

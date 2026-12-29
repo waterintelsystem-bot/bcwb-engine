@@ -44,7 +44,7 @@ Le fichier `.gitignore` est masqué par le Finder (sur Mac, Cmd + Maj + point po
 | --- | --- | --- |
 | BCWB · Daily | lundi au jeudi, 19 h 47 | The Daily (envoi à 8 h Sydney, 22 h Paris en hiver européen), le post actu du lendemain, le post australien le jeudi |
 | BCWB · Flagship | vendredi, 4 h 15 | The Flagship, la newsletter LinkedIn du samedi, le post du vendredi, deux Notes |
-| BCWB · Études | lundi au vendredi, 3 h 40 | Les Lab Notes et Deep Water Reports validés pour le jour ; le lundi, trois propositions de sujets ; le lundi et le jeudi, un rappel s'il manque un sujet validé |
+| BCWB · Études | lundi au vendredi, 3 h 40 | Les Lab Notes, Deep Water Reports et Water Company Files validés pour le jour ; les packs questions des Files validés ; le lundi, les propositions de sujets (dont trois sociétés pour le File) ; le lundi et le jeudi, un rappel s'il manque un sujet validé ou si les questions d'un File ne sont pas envoyées |
 | BCWB · Kit & demandes | dimanche, 17 h 47, et à la demande depuis le centre | Le kit de posts de la semaine ; toute commande lancée depuis l'onglet Lancer du centre |
 
 Chaque exécution s'arrête au brouillon. Rien n'est publié, rien n'est envoyé à personne. Tu reçois une notification quand c'est prêt.
@@ -78,6 +78,17 @@ Chaque contenu arrive avec **son cours** en français (`cours_fr.md`), qui rempl
 Le programme a cinq pistes, une par jour : lundi ressource et technologies (R), mardi finance de l'eau (F), mercredi droit, normes et histoire (L), jeudi marchés (M), vendredi écriture et métier de média (E). Chaque cours prend le premier fondamental de la piste du jour qui n'a pas encore été fait ; la collection `concepts` du centre garde la trace de ce qui a été enseigné, pour que rien ne soit expliqué deux fois.
 
 Dans le centre, onglet **Formation** : le dernier cours, l'avancement des cinq pistes, tous tes cours (filtres, recherche), l'index des notions, le quiz de chaque cours et la **révision** du jour (les questions reviennent 1, 3, 7, 16 puis 35 jours après une bonne réponse, le lendemain après une erreur). Tu peux aussi demander un cours sur n'importe quelle question, ou te faire enseigner un fondamental en avance.
+
+## 4 bis. The Water Company File (V7.8)
+
+Chaque jeudi à 7 h Sydney (mercredi soir à Paris), une étude complète d'une société de l'eau, cotée et non cotée en alternance. Le circuit :
+
+1. Le lundi, la tâche Études propose trois sociétés dans l'onglet Sujets du centre. Tu en valides une pour un mercredi.
+2. La nuit suivante, elle prépare le **pack questions** : un e-mail en anglais à envoyer toi-même à la société, avec la date limite de réponse. Tu l'envoies, puis tu notes dans l'onglet Sujets la date d'envoi.
+3. Quand la société répond, colle sa réponse dans l'onglet Sujets. Sans réponse, l'étude part quand même, avec la mention « did not respond by ».
+4. Le mercredi à 3 h 40, l'équipe (analystes, rédacteur, vérificateur indépendant, contrôle conformité) produit le File, son annexe Excel, son carrousel et ton cours. Tu relis, tu joins l'annexe à la partie payante sur Substack et tu programmes.
+
+Avant le lancement, approuve `POLITIQUE_EDITORIALE.md` (la politique d'indépendance et de conflits d'intérêts) et fais valider le cadre par un avocat australien et un avocat américain (`PROMPT.md`, section 15).
 
 ## 5. Valider un sujet de Lab Notes ou de Deep Water Report
 

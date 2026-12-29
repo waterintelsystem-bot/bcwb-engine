@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BCWB control centre helper, V7.5.
+BCWB control centre helper, V7.8.
 
 Prepares the database document that the control centre artifact shows ("Packs" tab), from the
 center.json written by bcwb_pack.py.
@@ -40,6 +40,8 @@ def cmd_files(folder):
     files = [i["file"] for i in c.get("images", [])]
     if c.get("carousel_pdf_file"):
         files.append(c["carousel_pdf_file"])
+    if c.get("annex_file"):
+        files.append(c["annex_file"])  # Water Company File data annex (.xlsx)
     if os.path.exists(os.path.join(folder, "pack.html")):
         files.append("pack.html")  # the whole pack, downloadable from the centre's calendar
     for f in files:
@@ -64,8 +66,13 @@ def cmd_finalize(folder, uploads_path):
         pdf = ids.get(base)
         if not pdf:
             missing.append(base)
-    doc = {k: v for k, v in c.items() if k not in ("images", "carousel_pdf_file")}
-    doc.update({"images": images, "carousel_pdf": pdf, "pack_html": ids.get("pack.html"),
+    annex = None
+    if c.get("annex_file"):
+        annex = ids.get(os.path.basename(c["annex_file"]))
+        if not annex:
+            missing.append(os.path.basename(c["annex_file"]))
+    doc = {k: v for k, v in c.items() if k not in ("images", "carousel_pdf_file", "annex_file")}
+    doc.update({"images": images, "carousel_pdf": pdf, "pack_html": ids.get("pack.html"), "annex_xlsx": annex,
                 "created_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()})
     if missing:
         doc.setdefault("warnings", []).append({"where": "centre", "message": "images not uploaded: " + ", ".join(missing)})
