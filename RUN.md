@@ -17,7 +17,7 @@ Centre de contrôle BCWB : https://claude.ai/artifact/CELMUGqJ5ZgYYXU2kzEAVd
 
 ### Mode DAILY (tâche du lundi au jeudi, 19 h 47 Paris)
 
-Commande : « quotidien [date du jour] ». L'édition est datée du jour (Paris) et couvre les 24 heures qui précèdent l'exécution, 72 heures le lundi (depuis le vendredi soir). Dossier : `out/daily_<date>/`. Le contenu du pack et toutes les heures de publication suivent le calendrier de `PROMPT.md`, section 9, qui fait autorité (The Daily à 8 h Sydney, Note d'annonce, post d'annonce le lundi et le mercredi, post actu chaque soir, carrousel le mardi soir sauf si une étude le fournit, post australien final le jeudi). Le mercredi, lis d'abord la collection `sujets` du centre : si un sujet `companyfile` est validé pour ce mercredi, ne produis pas de post d'annonce (le carrousel du File le remplace le jeudi matin à Sydney). Calcule chaque heure de Paris avec `zoneinfo` à partir de l'heure de Sydney ; Lionel règle lui-même les envois.
+Commande : « quotidien [date du jour] ». L'édition est datée du jour (Paris) et couvre les 24 heures qui précèdent l'exécution, 72 heures le lundi (depuis le vendredi soir). Dossier : `out/daily_<date>/`. Le contenu du pack et toutes les heures de publication suivent le calendrier de `PROMPT.md`, section 9, qui fait autorité (The Daily à 8 h Sydney, Note d'annonce, post d'annonce le lundi et le mercredi, post actu chaque soir, carrousel le mardi soir sauf si une étude le fournit, post australien final le jeudi). Le mercredi, lis d'abord la collection `sujets` du centre : si un sujet `companyfile` est validé pour ce mercredi, ne produis pas de post d'annonce (le carrousel du File le remplace le jeudi matin à Sydney), sauf si ce sujet porte `test: "oui"` : un File de test ne change rien au Daily. Calcule chaque heure de Paris avec `zoneinfo` à partir de l'heure de Sydney ; Lionel règle lui-même les envois.
 
 ### Mode FLAGSHIP (tâche du vendredi, 19 h 17 Paris)
 
@@ -115,6 +115,8 @@ created_at: horodatage ISO
 ```
 
 En plus pour un `companyfile` : `societe` (nom exact), `cote` (« oui » ou « non »), `zone` (« AU », « US » ou « RoW »), `ticker` (cotée), `note` (note pondérée de la grille et son détail en une ligne), `contact_public` (page publique de contact presse ou relations investisseurs), `alerte` (contact de travail de Lionel ou autre point à trancher, sinon vide). Champs écrits ensuite par Lionel depuis le centre : `questions_envoyees_le`, `relance_le`, `reponses` (texte collé), `reponses_at`. Champs écrits par la tâche ETUDES : `questions_at`, `questions_pack`, `reponse_limite`, puis `pack_id` et `produced_at`.
+
+**Sujets de test.** Un sujet avec `test: "oui"` (et un `sujet` qui commence par « TEST · ») suit tout le circuit normal, mais chaque livrable qui en sort porte « TEST, NE PAS PUBLIER » en tête de `livraison_fr.md`, ne remplace aucune publication réelle, et `livraison_fr.md` se termine par un bilan du test en français : ce qui a marché, ce qui a bloqué, le temps passé par étape, les corrections à faire dans `PROMPT.md`, `RUN.md` ou les scripts.
 
 Ne modifie jamais un sujet existant, sauf pour ajouter `pack_id` et `produced_at` après une production, `questions_at`, `questions_pack` et `reponse_limite` après un pack questions, ou pour reporter une validation faite dans `SUJETS.md` (mode ETUDES, étape 1). Ne touche jamais aux champs écrits par Lionel. Ne supprime rien dans le centre.
 
