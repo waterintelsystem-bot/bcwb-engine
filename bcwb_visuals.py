@@ -508,7 +508,12 @@ def render_line(spec, size, edition, rep, where):
     ax.yaxis.set_major_locator(ticker.MaxNLocator(5))
 
     days = (xs[-1] - xs[0]).days
-    if days <= 70:
+    if median_step >= 300:
+        # annual series (fiscal years): one tick per data point, labelled by year, never by month
+        prefix = clean(str(spec.get("year_prefix") or txt(spec, "year_prefix")))
+        ax.xaxis.set_major_locator(ticker.FixedLocator([mdates.date2num(x) for x in xs]))
+        lab = lambda d: f"{prefix}{d.year}"  # noqa: E731
+    elif days <= 70:
         ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO))
         lab = lambda d: f"{d.day} {MONTHS_SHORT[d.month - 1]}"  # noqa: E731
     elif days <= 450:
@@ -531,6 +536,19 @@ def render_line(spec, size, edition, rep, where):
     fig.canvas.draw()
     img = Image.frombuffer("RGBA", fig.canvas.get_width_height(), fig.canvas.buffer_rgba()).convert("RGB")
     plt.close(fig)
+    return img
+
+
+def stamp_disclaimer(img, text):
+    """Small prudence line at the very bottom of a carousel page, light or dark to suit the background."""
+    img = img.convert("RGB")
+    w, h = img.size
+    px = img.getpixel((w // 2, h - 14))
+    dark_bg = sum(px) / 3 < 110
+    d = ImageDraw.Draw(img)
+    f = font("regular", 17)
+    tw = d.textlength(text, font=f)
+    d.text(((w - tw) / 2, h - 30), text, font=f, fill=SKY if dark_bg else MUTED)
     return img
 
 
@@ -639,6 +657,9 @@ def main():
         cdir = os.path.join(base, "carousel")
         os.makedirs(cdir, exist_ok=True)
         pages = []
+        # Water Company File: the short prudence line on every page (PROMPT.md 8 bis); other formats on request
+        disclaimer = clean(en(car.get("disclaimer", ""))) or (
+            "General information only. Not investment advice." if fmt_name == "companyfile" else "")
         manifest.append("\n## LinkedIn carousel (upload the PDF as a document post)\n")
         for i, s in enumerate(car["slides"], 1):
             v = by_id.get(s["ref"]) if "ref" in s else s
@@ -647,6 +668,8 @@ def main():
             img = render(v, PORTRAIT, edition, rep, f"carousel page {i}")
             if img is None:
                 continue
+            if disclaimer:
+                img = stamp_disclaimer(img, disclaimer)
             p = os.path.join(cdir, f"{fmt_name}_carousel_{i:02d}.png")
             img.save(p, optimize=True)
             made.append(p)
