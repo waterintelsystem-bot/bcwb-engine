@@ -7,9 +7,19 @@ permissions:
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - run: |
-          t() { echo "== $1"; curl -sS -m 25 -o /tmp/o -w "%{http_code} %{time_total}s %{size_download}o\n" "$1" || true; head -c 200 /tmp/o; echo; rm -f /tmp/o; }
-          t "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-12-01"
-          t "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json"
+          L="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2024-10-21"
+          S="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-12-01"
+          c() { echo "RES $1"; shift; curl -sS -m 25 -o /dev/null -w "RES %{http_code} http%{http_version} %{time_total}s %{size_download}o\n" "$@" 2>&1 | sed 's/^curl/RES curl/' || true; }
+          c "long" "$L"
+          c "court http1.1" --http1.1 "$S"
+          c "long, UA bcwb" -A "bcwb-engine/1.0" "$L"
+          python3 -c "
+          import urllib.request,time
+          for u in ('$S','$L'):
+              t=time.time()
+              try: r=urllib.request.urlopen(u,timeout=25); print('RES urllib',r.status,len(r.read()),round(time.time()-t,1))
+              except Exception as e: print('RES urllib',repr(e),round(time.time()-t,1))
+          "
