@@ -1,0 +1,35 @@
+name: FRED data
+
+on:
+  schedule:
+    - cron: "37 3 * * 1-6" # avant le brief de 6 h 45 à Paris
+  workflow_dispatch:
+  push:
+    paths:
+      - fred_data.py
+      - .github/workflows/fred.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fred-${{ github.ref }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relever les séries
+        run: python3 fred_data.py
+      - name: Enregistrer les données
+        if: always()
+        run: |
+          git add data/fred
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "FRED data $(date -u +%F)"
+          git pull --rebase
+          git push
