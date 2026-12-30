@@ -45,11 +45,11 @@ def parse(text, series_id):
 
 
 def fetch(series_id, start):
-    request = urllib.request.Request(
-        URL.format(id=series_id, start=start), headers={"User-Agent": "bcwb-engine/1.0"})
+    # Pas d'en-tête User-Agent personnalisé : FRED ne répond pas quand il y en a un.
+    url = URL.format(id=series_id, start=start)
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with urllib.request.urlopen(url, timeout=30) as response:
                 return parse(response.read().decode("utf-8"), series_id)
         except Exception:
             if attempt == 2:
