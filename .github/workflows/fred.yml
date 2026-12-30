@@ -20,7 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }} # la pointe de la branche, pas le commit déclencheur
       - name: Relever les séries
         run: python3 fred_data.py
       - name: Enregistrer les données

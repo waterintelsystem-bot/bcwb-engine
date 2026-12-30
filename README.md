@@ -15,6 +15,7 @@ Le moteur du Blue Contrarian Water Brief. Il fait la veille, les recherches, le 
 | `bcwb_center.py` | Prépare le pack pour le centre de contrôle (images, document) | Non |
 | `templates/` | Un JSON de visuels modèle et une édition exemple (données fictives) | Non |
 | `fonts/` | La police Inter (licence libre OFL, jointe) | Non |
+| `fred_data.py`, `data/fred/`, `.github/workflows/fred.yml` | Relève chaque matin 8 séries officielles FRED (taux, changes, inflation), sans clé. Lancement manuel : onglet Actions, « FRED data » | Non |
 | `requirements.txt`, `.gitignore` | Technique | Non |
 
 ## 1. Mise en place (une seule fois, environ 15 minutes)
