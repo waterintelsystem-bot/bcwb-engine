@@ -710,7 +710,7 @@ E: La RAB est la valeur nette des actifs investis et reconnus par le régulateur
 | US Drought Monitor, Ouest américain | % en D1 et plus | NDMC | Jeudi |
 | Panier actions eau (American Water, Essential Utilities, Xylem, Veralto, Veolia, Severn Trent, United Utilities, Pennon) | cours, variation hebdo | Sociétés, places de cotation | Quotidienne |
 | ETF et fonds eau (PHO, FIW, CGW, Pictet Water) | variation hebdo et depuis le 1er janvier | Émetteurs | Quotidienne ou mensuelle |
-| Taux à 10 ans (ACGB australien, Treasury, Bund, OAT) et AUD/USD | % et taux de change | RBA, Fed, Trésors | Quotidienne |
+| Taux à 10 ans (ACGB australien, Treasury, Bund, OAT) et AUD/USD | % et taux de change | Treasury et AUD/USD : `data/fred/latest.json` d'abord ; ACGB, Bund, OAT : RBA, Trésors | Quotidienne |
 | Levées WaterTech de la semaine | nombre et montant total, dont Australie et États-Unis | Calculé à partir de Capital Watch, chaque opération sourcée | Hebdomadaire (Flagship) |
 | France : départements en crise, nappes sous les normales | nombre, % des points | VigiEau, BRGM | Flagship seulement |
 
@@ -723,6 +723,12 @@ E: La RAB est la valeur nette des actifs investis et reconnus par le régulateur
 | Niveau du Mississippi à Memphis | pieds | US Army Corps of Engineers, NOAA | Quotidienne |
 | Canal de Panama : tirant d'eau autorisé et niveau du lac Gatún | pieds ou mètres | Autorité du canal de Panama | Quotidienne |
 | Cuivre | US$ par tonne, variation hebdo | LME, COMEX | Quotidienne |
+
+**Données FRED du dépôt.** `data/fred/latest.json` est relevé automatiquement du lundi au samedi (`fred_data.py`) : taux américains à 2 et 10 ans, taux réel à 10 ans, taux effectif de la Fed, AUD/USD, EUR/USD, inflation américaine, taux australien à 10 ans. Pour ces séries, prends d'abord ce fichier.
+- Affiche toujours le champ `date` (jour de l'observation), jamais `retrieved_at`. Cite la source primaire (`source`) « via FRED », avec le lien `url`.
+- Les changes (H.10) paraissent une fois par semaine et le taux australien est une moyenne mensuelle : ne présente jamais l'un ou l'autre comme le niveau du jour. Pour le niveau du jour, cherche une source datée.
+- Si `stale` vaut true, si `error` est présent ou si le fichier manque, reviens à la recherche web et dis-le dans `livraison_fr.md`.
+- `change_1m`, `change_1y` et `change_ytd` sont calculés par le script, avec leur date de départ (`bp` = points de base).
 
 Chaque valeur a sa date et sa source. Une valeur non mise à jour reste avec sa date d'origine et la mention « not updated ». Jamais d'estimation ni d'extrapolation. Daily : seulement les lignes publiées depuis la veille, Australie et États-Unis en tête. Flagship : 5 lignes dans la partie gratuite (dont au moins deux australiennes et une américaine), toutes dans la partie payante.
 
