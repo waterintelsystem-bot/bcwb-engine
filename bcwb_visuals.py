@@ -484,6 +484,9 @@ def render_line(spec, size, edition, rep, where):
 
     steps = sorted((xs[i + 1] - xs[i]).days for i in range(len(xs) - 1))
     median_step = steps[len(steps) // 2]
+    if 25 <= median_step <= 35:
+        # monthly series dated at month end: plot each point under its own month, not near the next tick
+        xs = [x.replace(day=1) for x in xs]
     # a missing period = a gap clearly longer than the usual spacing (weekly, monthly...), or gap_days if set
     gap = spec.get("gap_days", max(10, int(median_step * 1.5)))
     for i in range(len(xs) - 1):

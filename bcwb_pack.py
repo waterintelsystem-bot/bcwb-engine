@@ -54,7 +54,8 @@ TARGET_WORDS = {  # Substack body, whole piece
 FREE_WORDS = {"companyfile": (500, 800)}  # free preview above [PAYWALL]
 FACTS_MIN = 30  # rows in the annex Facts register of a Water Company File
 VALUATION_EN = ["looks cheap", "is cheap", "too cheap", "expensive stock", "at a discount", "upside potential",
-                "fair value of", "target price", "rerating", "re-rating", "mispriced", "bargain"]
+                "fair value of", "target price", "rerating", "re-rating", "mispriced", "bargain",
+                "discount to nav", "premium to nav", "nav discount", "gap to nav", "gap narrows", "close or widen"]
 LINKEDIN_POST_CHARS = (800, 1300)
 CAROUSEL_POST_CHARS = (500, 800)
 LINKEDIN_NEWSLETTER_WORDS = (900, 1200)
