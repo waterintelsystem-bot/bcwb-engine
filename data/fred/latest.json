@@ -1,28 +1,28 @@
 {
- "retrieved_at": "2026-12-31T11:28:49+00:00",
+ "retrieved_at": "2027-01-01T11:44:16+00:00",
  "errors": [],
  "series": {
   "DGS10": {
    "label": "US 10-year Treasury yield",
-   "value": 5.07,
+   "value": 5.06,
    "unit": "%",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "frequency": "daily",
    "stale": false,
    "change_1m": {
     "value": 13.0,
     "unit": "bp",
-    "from_date": "2026-11-27",
-    "from_value": 4.94
+    "from_date": "2026-11-30",
+    "from_value": 4.93
    },
    "change_1y": {
-    "value": 95.0,
+    "value": 92.0,
     "unit": "bp",
-    "from_date": "2025-12-29",
-    "from_value": 4.12
+    "from_date": "2025-12-30",
+    "from_value": 4.14
    },
    "change_ytd": {
-    "value": 89.0,
+    "value": 88.0,
     "unit": "bp",
     "from_date": "2025-12-31",
     "from_value": 4.18
@@ -32,25 +32,25 @@
   },
   "DGS2": {
    "label": "US 2-year Treasury yield",
-   "value": 4.85,
+   "value": 4.83,
    "unit": "%",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "frequency": "daily",
    "stale": false,
    "change_1m": {
-    "value": 16.0,
+    "value": 9.0,
     "unit": "bp",
-    "from_date": "2026-11-27",
-    "from_value": 4.69
+    "from_date": "2026-11-30",
+    "from_value": 4.74
    },
    "change_1y": {
-    "value": 140.0,
+    "value": 138.0,
     "unit": "bp",
-    "from_date": "2025-12-29",
+    "from_date": "2025-12-30",
     "from_value": 3.45
    },
    "change_ytd": {
-    "value": 138.0,
+    "value": 136.0,
     "unit": "bp",
     "from_date": "2025-12-31",
     "from_value": 3.47
@@ -60,25 +60,25 @@
   },
   "DFII10": {
    "label": "US 10-year real yield (TIPS)",
-   "value": 2.89,
+   "value": 2.9,
    "unit": "%",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "frequency": "daily",
    "stale": false,
    "change_1m": {
-    "value": 10.0,
+    "value": 12.0,
     "unit": "bp",
-    "from_date": "2026-11-27",
-    "from_value": 2.79
+    "from_date": "2026-11-30",
+    "from_value": 2.78
    },
    "change_1y": {
-    "value": 99.0,
+    "value": 100.0,
     "unit": "bp",
-    "from_date": "2025-12-29",
+    "from_date": "2025-12-30",
     "from_value": 1.9
    },
    "change_ytd": {
-    "value": 96.0,
+    "value": 97.0,
     "unit": "bp",
     "from_date": "2025-12-31",
     "from_value": 1.93
@@ -90,19 +90,19 @@
    "label": "Effective federal funds rate",
    "value": 4.14,
    "unit": "%",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "frequency": "daily",
    "stale": false,
    "change_1m": {
-    "value": 26.0,
+    "value": 25.0,
     "unit": "bp",
-    "from_date": "2026-11-29",
-    "from_value": 3.88
+    "from_date": "2026-11-30",
+    "from_value": 3.89
    },
    "change_1y": {
     "value": 50.0,
     "unit": "bp",
-    "from_date": "2025-12-29",
+    "from_date": "2025-12-30",
     "from_value": 3.64
    },
    "change_ytd": {
