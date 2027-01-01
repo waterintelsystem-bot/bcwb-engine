@@ -324,7 +324,7 @@ def word_count(md):
 
 # ---------------------------------------------------------------- checks
 def check_text(rep, where, text, english=True):
-    low = text.lower()
+    low = re.sub(r"https?://\S+", " ", text.lower())  # URLs are not prose: no banned-phrase hits on links
     if "—" in text or "–" in text:
         rep.warn(where, "long or medium dash found: replace with a comma, colon, brackets or a full stop")
     if re.search(r"(?m)^\s*\|.*\|\s*$", text):
